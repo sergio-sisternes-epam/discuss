@@ -2,7 +2,7 @@
 
 ## Local setup
 
-Use APM CLI 0.30.0. Atlas resolves through marketplace
+Use APM CLI 0.39.4. Atlas resolves through marketplace
 `atlas` (`atlas@atlas`). Register that
 marketplace by name before install; do not use alias `me` or default
 `atlas-marketplace`. Public github.com installs do not need a consumer PAT.

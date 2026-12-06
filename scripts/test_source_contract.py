@@ -43,7 +43,7 @@ class SourceContractTests(unittest.TestCase):
         self.assertEqual(
             ci.count("ref: ${{ inputs.candidate_revision || github.sha }}"), 4
         )
-        self.assertIn('APM_VERSION: "0.30.0"', ci)
+        self.assertIn('APM_VERSION: "0.39.4"', ci)
         self.assertEqual(
             ci.count(
                 "apm marketplace add sergio-sisternes-epam/atlas-marketplace "
