@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Refreshed `apm.lock.yaml` to match Atlas `v0.14.2` (`768032b7`) in the
+  `atlas` marketplace.
+
 ## [0.6.0] - 2026-10-03
 
 ### Added
