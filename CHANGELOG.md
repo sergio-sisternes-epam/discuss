@@ -7,12 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- Refreshed `apm.lock.yaml` to match Atlas `v0.14.2` (`768032b7`) in the
-  `atlas` marketplace.
-
-## [0.6.0] - 2026-10-03
+## [0.6.0] - 2026-12-29
 
 ### Added
 
@@ -27,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Split checkpoint from constellation: checkpoint now routes to its own
   index path, while constellation remains the selective picture of what
   stands.
+- Aligned `apm.lock.yaml` with Atlas `v0.15.0` (`08008187`) in the `atlas`
+  marketplace, superseding the unreleased Atlas `v0.14.2` refresh.
 
 ## [0.5.0] - 2026-09-27
 
