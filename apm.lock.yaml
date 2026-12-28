@@ -5,9 +5,9 @@ dependencies:
 - repo_url: sergio-sisternes-epam/atlas
   name: atlas
   host: github.com
-  resolved_commit: 768032b7c60cd1dc9329559e5307dc60d2b892d1
-  resolved_ref: 768032b7c60cd1dc9329559e5307dc60d2b892d1
-  version: 0.14.2
+  resolved_commit: 080081875dc3a977d2dfc8d4bb829314132268c0
+  resolved_ref: 080081875dc3a977d2dfc8d4bb829314132268c0
+  version: 0.15.0
   package_type: hybrid
   deployed_files:
   - .agents/skills/atlas
@@ -47,10 +47,14 @@ dependencies:
   - .agents/skills/atlas/.github/ISSUE_TEMPLATE/feature_request.md
   - .agents/skills/atlas/.github/PULL_REQUEST_TEMPLATE.md
   - .agents/skills/atlas/.github/actionlint.yaml
+  - .agents/skills/atlas/.github/dependabot.yml
   - .agents/skills/atlas/.github/workflows/atlas-compile.yml
   - .agents/skills/atlas/.github/workflows/ci.yml
   - .agents/skills/atlas/.github/workflows/docs-site.yml
+  - .agents/skills/atlas/.github/workflows/docs.yml
   - .agents/skills/atlas/.github/workflows/release.yml
+  - .agents/skills/atlas/.github/workflows/rust-ci.yml
+  - .agents/skills/atlas/.github/workflows/rust-release.yml
   - .agents/skills/atlas/.gitignore
   - .agents/skills/atlas/.gitmodules
   - .agents/skills/atlas/CHANGELOG.md
@@ -167,6 +171,7 @@ dependencies:
   - .agents/skills/atlas/references/SCHEMA.contract.json
   - .agents/skills/atlas/references/ci/github-actions.caller.yml
   - .agents/skills/atlas/references/ci/github-actions.compile.yml
+  - .agents/skills/atlas/references/contracts/0.14.0/CONTRACT.json
   - .agents/skills/atlas/references/drivers.md
   - .agents/skills/atlas/references/graph.md
   - .agents/skills/atlas/references/help/VERSION
@@ -189,6 +194,7 @@ dependencies:
   - .agents/skills/atlas/references/paths/remember.md
   - .agents/skills/atlas/references/paths/schema.md
   - .agents/skills/atlas/references/paths/work.md
+  - .agents/skills/atlas/references/raw-jdex.md
   - .agents/skills/atlas/references/recipes/gated-memory-building.md
   - .agents/skills/atlas/references/recipes/terminate-wrong-path.md
   - .agents/skills/atlas/references/scenarios/atlas-agentic-integration-adversarial-v1.yaml
@@ -229,19 +235,123 @@ dependencies:
   - .agents/skills/atlas/references/templates/recipe.md
   - .agents/skills/atlas/references/templates/schema.md
   - .agents/skills/atlas/references/templates/work.md
+  - .agents/skills/atlas/rust/Cargo.lock
+  - .agents/skills/atlas/rust/Cargo.toml
+  - .agents/skills/atlas/rust/PARITY.md
+  - .agents/skills/atlas/rust/README.md
+  - .agents/skills/atlas/rust/rustfmt.toml
+  - .agents/skills/atlas/rust/src/cli/mod.rs
+  - .agents/skills/atlas/rust/src/cli/spec.rs
+  - .agents/skills/atlas/rust/src/cli/textwrap.rs
+  - .agents/skills/atlas/rust/src/commands/authcmd.rs
+  - .agents/skills/atlas/rust/src/commands/evidence.rs
+  - .agents/skills/atlas/rust/src/commands/graph.rs
+  - .agents/skills/atlas/rust/src/commands/idcmd.rs
+  - .agents/skills/atlas/rust/src/commands/index.rs
+  - .agents/skills/atlas/rust/src/commands/ingest.rs
+  - .agents/skills/atlas/rust/src/commands/init.rs
+  - .agents/skills/atlas/rust/src/commands/jdex_cmd.rs
+  - .agents/skills/atlas/rust/src/commands/jdex_migrate.rs
+  - .agents/skills/atlas/rust/src/commands/memory_migrate.rs
+  - .agents/skills/atlas/rust/src/commands/migrate.rs
+  - .agents/skills/atlas/rust/src/commands/mod.rs
+  - .agents/skills/atlas/rust/src/commands/mount.rs
+  - .agents/skills/atlas/rust/src/commands/mv.rs
+  - .agents/skills/atlas/rust/src/commands/mv_yaml.rs
+  - .agents/skills/atlas/rust/src/commands/promote.rs
+  - .agents/skills/atlas/rust/src/commands/recall.rs
+  - .agents/skills/atlas/rust/src/commands/resolve.rs
+  - .agents/skills/atlas/rust/src/commands/schema_cmd.rs
+  - .agents/skills/atlas/rust/src/commands/search.rs
+  - .agents/skills/atlas/rust/src/commands/storecmd.rs
+  - .agents/skills/atlas/rust/src/commands/validate.rs
+  - .agents/skills/atlas/rust/src/commands/validate_checks.rs
+  - .agents/skills/atlas/rust/src/core/auth.rs
+  - .agents/skills/atlas/rust/src/core/authstore.rs
+  - .agents/skills/atlas/rust/src/core/bundled.rs
+  - .agents/skills/atlas/rust/src/core/capabilities.rs
+  - .agents/skills/atlas/rust/src/core/claimtext.rs
+  - .agents/skills/atlas/rust/src/core/compile_v015.rs
+  - .agents/skills/atlas/rust/src/core/deployment.rs
+  - .agents/skills/atlas/rust/src/core/driver_overlay.rs
+  - .agents/skills/atlas/rust/src/core/drivers/fts5.rs
+  - .agents/skills/atlas/rust/src/core/drivers/mod.rs
+  - .agents/skills/atlas/rust/src/core/drivers/nanograph.rs
+  - .agents/skills/atlas/rust/src/core/drivers/scan.rs
+  - .agents/skills/atlas/rust/src/core/drivers/subprocess_env.rs
+  - .agents/skills/atlas/rust/src/core/drivers/tgrep.rs
+  - .agents/skills/atlas/rust/src/core/eligibility.rs
+  - .agents/skills/atlas/rust/src/core/engine_preference.rs
+  - .agents/skills/atlas/rust/src/core/fleet_policy.rs
+  - .agents/skills/atlas/rust/src/core/frontmatter.rs
+  - .agents/skills/atlas/rust/src/core/gitcmd.rs
+  - .agents/skills/atlas/rust/src/core/github_driver.rs
+  - .agents/skills/atlas/rust/src/core/gitops.rs
+  - .agents/skills/atlas/rust/src/core/graph.rs
+  - .agents/skills/atlas/rust/src/core/identity.rs
+  - .agents/skills/atlas/rust/src/core/ignore_guard.rs
+  - .agents/skills/atlas/rust/src/core/index_location.rs
+  - .agents/skills/atlas/rust/src/core/index_publish.rs
+  - .agents/skills/atlas/rust/src/core/ingest_workspace.rs
+  - .agents/skills/atlas/rust/src/core/jdex.rs
+  - .agents/skills/atlas/rust/src/core/jsonschema.rs
+  - .agents/skills/atlas/rust/src/core/jsonutil.rs
+  - .agents/skills/atlas/rust/src/core/madrid.rs
+  - .agents/skills/atlas/rust/src/core/markdown_links.rs
+  - .agents/skills/atlas/rust/src/core/mesh.rs
+  - .agents/skills/atlas/rust/src/core/mesh_recall.rs
+  - .agents/skills/atlas/rust/src/core/mesh_scope.rs
+  - .agents/skills/atlas/rust/src/core/meshfile.rs
+  - .agents/skills/atlas/rust/src/core/migration_history.rs
+  - .agents/skills/atlas/rust/src/core/migration_refs.rs
+  - .agents/skills/atlas/rust/src/core/mod.rs
+  - .agents/skills/atlas/rust/src/core/overlay.rs
+  - .agents/skills/atlas/rust/src/core/owned_lock.rs
+  - .agents/skills/atlas/rust/src/core/paths.rs
+  - .agents/skills/atlas/rust/src/core/projection.rs
+  - .agents/skills/atlas/rust/src/core/provenance.rs
+  - .agents/skills/atlas/rust/src/core/pycasefold.rs
+  - .agents/skills/atlas/rust/src/core/pydt.rs
+  - .agents/skills/atlas/rust/src/core/pyhtml.rs
+  - .agents/skills/atlas/rust/src/core/pyval.rs
+  - .agents/skills/atlas/rust/src/core/raw.rs
+  - .agents/skills/atlas/rust/src/core/raw_util.rs
+  - .agents/skills/atlas/rust/src/core/recall.rs
+  - .agents/skills/atlas/rust/src/core/recall_config.rs
+  - .agents/skills/atlas/rust/src/core/recall_filters.rs
+  - .agents/skills/atlas/rust/src/core/recall_gate.rs
+  - .agents/skills/atlas/rust/src/core/recall_index.rs
+  - .agents/skills/atlas/rust/src/core/receipts.rs
+  - .agents/skills/atlas/rust/src/core/redirects.rs
+  - .agents/skills/atlas/rust/src/core/retrieve.rs
+  - .agents/skills/atlas/rust/src/core/schema.rs
+  - .agents/skills/atlas/rust/src/core/schema_upgrade.rs
+  - .agents/skills/atlas/rust/src/core/translate.rs
+  - .agents/skills/atlas/rust/src/core/xref.rs
+  - .agents/skills/atlas/rust/src/fsx.rs
+  - .agents/skills/atlas/rust/src/main.rs
+  - .agents/skills/atlas/rust/src/out.rs
+  - .agents/skills/atlas/rust/src/pyjson.rs
+  - .agents/skills/atlas/rust/src/pyyaml.rs
+  - .agents/skills/atlas/rust/src/pyyaml_dump.rs
+  - .agents/skills/atlas/rust/src/util.rs
   - .agents/skills/atlas/scripts/atlas.py
   - .agents/skills/atlas/scripts/atlas_cli/__init__.py
   - .agents/skills/atlas/scripts/atlas_cli/__main__.py
   - .agents/skills/atlas/scripts/atlas_cli/cli.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/__init__.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/authcmd.py
+  - .agents/skills/atlas/scripts/atlas_cli/commands/evidence.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/graph.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/idcmd.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/index.py
+  - .agents/skills/atlas/scripts/atlas_cli/commands/ingest.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/init.py
+  - .agents/skills/atlas/scripts/atlas_cli/commands/jdex_cmd.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/memory_migrate.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/migrate.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/mount.py
+  - .agents/skills/atlas/scripts/atlas_cli/commands/mv.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/promote.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/recall.py
   - .agents/skills/atlas/scripts/atlas_cli/commands/resolve.py
@@ -252,7 +362,10 @@ dependencies:
   - .agents/skills/atlas/scripts/atlas_cli/core/__init__.py
   - .agents/skills/atlas/scripts/atlas_cli/core/auth.py
   - .agents/skills/atlas/scripts/atlas_cli/core/authstore.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/capabilities.py
   - .agents/skills/atlas/scripts/atlas_cli/core/claimtext.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/compile_v015.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/deployment.py
   - .agents/skills/atlas/scripts/atlas_cli/core/driver_overlay.py
   - .agents/skills/atlas/scripts/atlas_cli/core/drivers/__init__.py
   - .agents/skills/atlas/scripts/atlas_cli/core/drivers/fts5.py
@@ -260,8 +373,11 @@ dependencies:
   - .agents/skills/atlas/scripts/atlas_cli/core/drivers/scan.py
   - .agents/skills/atlas/scripts/atlas_cli/core/drivers/subprocess_env.py
   - .agents/skills/atlas/scripts/atlas_cli/core/drivers/tgrep.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/eligibility.py
   - .agents/skills/atlas/scripts/atlas_cli/core/engine_preference.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/fleet_policy.py
   - .agents/skills/atlas/scripts/atlas_cli/core/frontmatter.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/gitcmd.py
   - .agents/skills/atlas/scripts/atlas_cli/core/github_driver.py
   - .agents/skills/atlas/scripts/atlas_cli/core/gitops.py
   - .agents/skills/atlas/scripts/atlas_cli/core/graph.py
@@ -269,29 +385,45 @@ dependencies:
   - .agents/skills/atlas/scripts/atlas_cli/core/ignore_guard.py
   - .agents/skills/atlas/scripts/atlas_cli/core/index_location.py
   - .agents/skills/atlas/scripts/atlas_cli/core/index_publish.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/ingest_workspace.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/jdex.py
   - .agents/skills/atlas/scripts/atlas_cli/core/jsonutil.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/markdown_links.py
   - .agents/skills/atlas/scripts/atlas_cli/core/mesh.py
   - .agents/skills/atlas/scripts/atlas_cli/core/mesh_recall.py
   - .agents/skills/atlas/scripts/atlas_cli/core/mesh_scope.py
   - .agents/skills/atlas/scripts/atlas_cli/core/meshfile.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/migration_history.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/migration_refs.py
   - .agents/skills/atlas/scripts/atlas_cli/core/overlay.py
   - .agents/skills/atlas/scripts/atlas_cli/core/owned_lock.py
   - .agents/skills/atlas/scripts/atlas_cli/core/paths.py
   - .agents/skills/atlas/scripts/atlas_cli/core/projection.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/provenance.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/raw.py
   - .agents/skills/atlas/scripts/atlas_cli/core/recall.py
   - .agents/skills/atlas/scripts/atlas_cli/core/recall_config.py
   - .agents/skills/atlas/scripts/atlas_cli/core/recall_index.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/receipts.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/redirects.py
   - .agents/skills/atlas/scripts/atlas_cli/core/retrieve.py
   - .agents/skills/atlas/scripts/atlas_cli/core/schema.py
   - .agents/skills/atlas/scripts/atlas_cli/core/schema_upgrade.py
   - .agents/skills/atlas/scripts/atlas_cli/core/translate.py
+  - .agents/skills/atlas/scripts/atlas_cli/core/xref.py
+  - .agents/skills/atlas/scripts/atlas_cli/experimental_rust.py
+  - .agents/skills/atlas/scripts/atlas_cli/rust_binary.py
+  - .agents/skills/atlas/scripts/atlas_cli/schemas/admission-receipt-v1.schema.json
   - .agents/skills/atlas/scripts/atlas_cli/schemas/atlas-mesh.schema.json
+  - .agents/skills/atlas/scripts/atlas_cli/schemas/capabilities-v1.schema.json
   - .agents/skills/atlas/scripts/atlas_cli/schemas/contribution-v1.schema.json
   - .agents/skills/atlas/scripts/atlas_cli/schemas/recall-v1.schema.json
   - .agents/skills/atlas/scripts/atlas_cli/schemas/store-v2.schema.json
   - .agents/skills/atlas/scripts/atlas_optimise.py
+  - .agents/skills/atlas/scripts/install_rust_binary.py
   - .agents/skills/atlas/scripts/release_readiness.py
   - .agents/skills/atlas/scripts/requirements-ci.txt
+  - .agents/skills/atlas/scripts/requirements-rust-release.txt
   - .agents/skills/atlas/scripts/requirements.txt
   - .agents/skills/atlas/scripts/run_tests.py
   - .agents/skills/atlas/scripts/test_activation_cards.py
@@ -299,6 +431,7 @@ dependencies:
   - .agents/skills/atlas/scripts/test_ci_activation.py
   - .agents/skills/atlas/scripts/test_drivers.py
   - .agents/skills/atlas/scripts/test_engine_preference.py
+  - .agents/skills/atlas/scripts/test_evidence_cli.py
   - .agents/skills/atlas/scripts/test_frontmatter_v2.py
   - .agents/skills/atlas/scripts/test_fts5_unicode.py
   - .agents/skills/atlas/scripts/test_gitops_auth.py
@@ -308,6 +441,8 @@ dependencies:
   - .agents/skills/atlas/scripts/test_index_location.py
   - .agents/skills/atlas/scripts/test_index_lock_ownership.py
   - .agents/skills/atlas/scripts/test_index_show_mesh_root.py
+  - .agents/skills/atlas/scripts/test_install_rust_binary.py
+  - .agents/skills/atlas/scripts/test_jdex_capability.py
   - .agents/skills/atlas/scripts/test_memory_layers.py
   - .agents/skills/atlas/scripts/test_mesh_config.py
   - .agents/skills/atlas/scripts/test_mesh_members.py
@@ -332,8 +467,38 @@ dependencies:
   - .agents/skills/atlas/scripts/test_nanograph_live.py
   - .agents/skills/atlas/scripts/test_operator_skills.py
   - .agents/skills/atlas/scripts/test_overlay_extension.py
+  - .agents/skills/atlas/scripts/test_pr84_regressions.py
+  - .agents/skills/atlas/scripts/test_pr84_round10.py
+  - .agents/skills/atlas/scripts/test_pr84_round11.py
+  - .agents/skills/atlas/scripts/test_pr84_round12.py
+  - .agents/skills/atlas/scripts/test_pr84_round13.py
+  - .agents/skills/atlas/scripts/test_pr84_round14.py
+  - .agents/skills/atlas/scripts/test_pr84_round15.py
+  - .agents/skills/atlas/scripts/test_pr84_round16.py
+  - .agents/skills/atlas/scripts/test_pr84_round17.py
+  - .agents/skills/atlas/scripts/test_pr84_round18.py
+  - .agents/skills/atlas/scripts/test_pr84_round19.py
+  - .agents/skills/atlas/scripts/test_pr84_round20.py
+  - .agents/skills/atlas/scripts/test_pr84_round21.py
+  - .agents/skills/atlas/scripts/test_pr84_round22.py
+  - .agents/skills/atlas/scripts/test_pr84_round23.py
+  - .agents/skills/atlas/scripts/test_pr84_round24.py
+  - .agents/skills/atlas/scripts/test_pr84_round25.py
+  - .agents/skills/atlas/scripts/test_pr84_round2_jdex.py
+  - .agents/skills/atlas/scripts/test_pr84_round2_policy.py
+  - .agents/skills/atlas/scripts/test_pr84_round2_raw.py
+  - .agents/skills/atlas/scripts/test_pr84_round3_jdex.py
+  - .agents/skills/atlas/scripts/test_pr84_round3_policy.py
+  - .agents/skills/atlas/scripts/test_pr84_round3_raw.py
+  - .agents/skills/atlas/scripts/test_pr84_round4.py
+  - .agents/skills/atlas/scripts/test_pr84_round5.py
+  - .agents/skills/atlas/scripts/test_pr84_round6.py
+  - .agents/skills/atlas/scripts/test_pr84_round7.py
+  - .agents/skills/atlas/scripts/test_pr84_round8.py
+  - .agents/skills/atlas/scripts/test_pr84_round9.py
   - .agents/skills/atlas/scripts/test_recall_bm25.py
   - .agents/skills/atlas/scripts/test_recall_config.py
+  - .agents/skills/atlas/scripts/test_recall_isolation.py
   - .agents/skills/atlas/scripts/test_recall_pipeline.py
   - .agents/skills/atlas/scripts/test_release_readiness.py
   - .agents/skills/atlas/scripts/test_review_r10.py
@@ -343,14 +508,23 @@ dependencies:
   - .agents/skills/atlas/scripts/test_review_r6.py
   - .agents/skills/atlas/scripts/test_review_r7.py
   - .agents/skills/atlas/scripts/test_review_r9.py
+  - .agents/skills/atlas/scripts/test_rust_parity.py
   - .agents/skills/atlas/scripts/test_schema_governance.py
   - .agents/skills/atlas/scripts/test_schema_layer_contract.py
   - .agents/skills/atlas/scripts/test_schema_upgrade.py
+  - .agents/skills/atlas/scripts/test_sgmr_raw.py
   - .agents/skills/atlas/scripts/test_skill_routing.py
   - .agents/skills/atlas/scripts/test_store_strategy.py
   - .agents/skills/atlas/scripts/test_structure_mode.py
   - .agents/skills/atlas/scripts/test_validation_warnings.py
+  - .agents/skills/atlas/scripts/test_vally_evals.py
+  - .agents/skills/atlas/scripts/test_ws1_evidence.py
+  - .agents/skills/atlas/scripts/test_ws1_policy.py
+  - .agents/skills/atlas/scripts/test_ws1_recall.py
+  - .agents/skills/atlas/scripts/test_ws2_admission_crossverify.py
   - .agents/skills/atlas/scripts/testing/atlas_test_cli.py
+  - .agents/skills/atlas/scripts/v015_testlib.py
+  - .agents/skills/atlas/scripts/ws1_evidence_testlib.py
   - .agents/skills/code-review
   - .agents/skills/code-review/LICENSE
   - .agents/skills/code-review/SKILL.md
@@ -398,26 +572,30 @@ dependencies:
     .agents/skills/atlas/.agents/skills/panel-review/references/lenses/skill-agent-contract.md: sha256:1a73d5a35dee6cf8e5609e5eab07a51303be4c417a1f4460aaac26662c9f6568
     .agents/skills/atlas/.agents/skills/panel-review/references/roster.md: sha256:0fb836e13e9b7aa8ed10dd86a7ad535464942246d97272ee702ab808d401fe7c
     .agents/skills/atlas/.agents/skills/panel-review/references/synthesizer.md: sha256:30adbbbdd1105ae321a6e4b044c417d9cd75f130618c5b1011a67685d534724d
-    .agents/skills/atlas/.gitattributes: sha256:7ad14d82da68bdbddf4059e0a0df79c13408ef5271e492722da5186407ece108
+    .agents/skills/atlas/.gitattributes: sha256:7bf74a2845eb9c451e4a78b25ea38b572e9cf46a8f269fd1942c239bc453db8f
     .agents/skills/atlas/.github/ISSUE_TEMPLATE/bug_report.md: sha256:498d7b53ce50cc775d599d45d1b2085bd86e6acd2e5eb767cf8edeb3d01de565
     .agents/skills/atlas/.github/ISSUE_TEMPLATE/config.yml: sha256:27893a77b6d56bad45c795c573f32c0692dca5b4d5bf7f4d75ff1a72233293f9
     .agents/skills/atlas/.github/ISSUE_TEMPLATE/feature_request.md: sha256:06251757839bab29ba8d0ac6a7a45f399a740eb0778c0d5657918aa37d65e6eb
     .agents/skills/atlas/.github/PULL_REQUEST_TEMPLATE.md: sha256:c866fb6614643fd394e3d13d3a42dacbde38ad700d6ca760986d4b8e932c3c0c
     .agents/skills/atlas/.github/actionlint.yaml: sha256:e5c72547a410c311c7e026d4c43e3ba0bff55dfceb783f6689b02c345f2dc821
-    .agents/skills/atlas/.github/workflows/atlas-compile.yml: sha256:273d07ba3edb790bf8cf3a05f1a0284b4122dd1aafb517caddb5dd933d3e279e
-    .agents/skills/atlas/.github/workflows/ci.yml: sha256:ba7481eb16a00b03bf565a2e7c012a8e7158f0cda180857947373565376dc3f2
-    .agents/skills/atlas/.github/workflows/docs-site.yml: sha256:8a5f3c8e7da058e50da3d655aff40c11228a98236c3e8bffa499c364459dcfae
+    .agents/skills/atlas/.github/dependabot.yml: sha256:67730038015572f4695e625f49c8b586461e0aa7c46565f556e3ded7be31d4fa
+    .agents/skills/atlas/.github/workflows/atlas-compile.yml: sha256:5933ec6390f639d421418392ae9af50fd556a91c04fe00da2c4a1bf257231015
+    .agents/skills/atlas/.github/workflows/ci.yml: sha256:c23a640b3c7c61a8ce866f4f8e3f0d804f82c7fdb6b8923592ae6e2692f5e40b
+    .agents/skills/atlas/.github/workflows/docs-site.yml: sha256:a643f71881b50eafc56974e47841e8d40e3c252010c1936c7de50696abb581f8
+    .agents/skills/atlas/.github/workflows/docs.yml: sha256:5e1e68f8da4bf4bc7511614b9f1c6a1d3fd3a394e7c21eb4d3770438f3c86146
     .agents/skills/atlas/.github/workflows/release.yml: sha256:86c1fe528bb4a95bdbd21aa41f2156580165c61f643f26894e93f80cca8aa612
-    .agents/skills/atlas/.gitignore: sha256:7f863749fd828706da67b20e6febe10108e6463a1fcffefdcdb1bd29bf6a832e
+    .agents/skills/atlas/.github/workflows/rust-ci.yml: sha256:55a532ca63ceca5a69e6c169d5b3258fce4f552e730006069e032a446f8948ed
+    .agents/skills/atlas/.github/workflows/rust-release.yml: sha256:52816a4d3d0882f6d6ec6ad596a46673408990192a15f901617d246e648c4525
+    .agents/skills/atlas/.gitignore: sha256:1f0014ec3eba5e21b50556682ed83c7d97ad5ba6be07885ae539d665e557ab8b
     .agents/skills/atlas/.gitmodules: sha256:72a73951651f3feea875ef76eaefe884121caa8be6126e988489541657729658
-    .agents/skills/atlas/CHANGELOG.md: sha256:a61670d906204e44c7c84dd09721882982d8556396f571ee061f81411ace83e2
-    .agents/skills/atlas/CONTRIBUTING.md: sha256:af88634868d0362a2f7163b3b40198606099f344c4981c91434f89a8691b8e33
+    .agents/skills/atlas/CHANGELOG.md: sha256:062c59267b6c89ed227b95bab964af93ea4e7af26ba6ca1f11dbb75402069323
+    .agents/skills/atlas/CONTRIBUTING.md: sha256:5784fd34eed6c21f21c23544d1120aa713f1e1133a3b8d912520627e78200c0a
     .agents/skills/atlas/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .agents/skills/atlas/NOTICE: sha256:10affb7a4e5172df90955d395ee260a2ea8126c00f06ee25bb50dc212cee2297
-    .agents/skills/atlas/README.md: sha256:3156c3d9bb3e9c98ecfe33d55b991572ab707a452c9a421bb750926a6f12503a
-    .agents/skills/atlas/SKILL.md: sha256:bff6bb0ee4526a9e23ccb54e77fd788cb0aefb2528fb1692d0e0d7f16568f3fe
+    .agents/skills/atlas/NOTICE: sha256:09203bfdce575a4ec1a8e3d40a9c0531f233fe5f733c6723978e9f2fb5df44a6
+    .agents/skills/atlas/README.md: sha256:9ba851afad47b75c10b9d0a853fcfe95b983c0471213035b028707c61a49d59e
+    .agents/skills/atlas/SKILL.md: sha256:21ada3603695d6a8258739adc7d2a5d87197e548d57db4c55fa4ad12bd43f81f
     .agents/skills/atlas/apm.lock.yaml: sha256:cccf9d7ffe82d0cb70f3112d11ae3ed06a1a0e59741c73b0852ce8f47b47c088
-    .agents/skills/atlas/apm.yml: sha256:326317ca9df189af8a06b1e2c30e7ba382f61ef16ffa1bf61d2d6a9b0c2ae72b
+    .agents/skills/atlas/apm.yml: sha256:ef375ec04a77c6be5b5cc3d44bd08db778cf5ce92c1ffe6b8e7ba5b08cbfc2ca
     .agents/skills/atlas/atlas-mesh.json: sha256:6a260dd432f13bfe354c91b0cd02b8fc2b85f63f00467526dc80bc7cb0353c81
     .agents/skills/atlas/contributor/code-review/evals.json: sha256:d7dfe3d3d0336f8bebf74c9666c95dd90434dd481feaaa221e8deb07293157c9
     .agents/skills/atlas/contributor/code-review/test_contract.py: sha256:0ebf1d243a181ea618ab7314a05a61662eb868e20d0e1ecd2d64e6ebcb32ca2b
@@ -438,7 +616,7 @@ dependencies:
     .agents/skills/atlas/fixtures/contributions/atlas-todo-v0.2.0/SCHEMA.overlay.json: sha256:e5f09535225bba6641642db608f61c2065d639bca2722d293214a1efe1a5317b
     .agents/skills/atlas/fixtures/graph/schema.pg: sha256:461c35e4239d310e070be2990165e9850c68c90630697353da0554efe04e24d7
     .agents/skills/atlas/fixtures/graph/seed.jsonl: sha256:8bde8d7e0870cf1ed30e9e19884f4d026a0d0af53518afa972f2424e2e7536a8
-    .agents/skills/atlas/fixtures/mesh-default/goldens.json: sha256:743bf555d850d750c40720bfb5dde0aa6c87c4bf5ab38ae961d79cb2b177980b
+    .agents/skills/atlas/fixtures/mesh-default/goldens.json: sha256:f1c688db362d19cce3601f8a96d507b88768e7245b6cb2f3dcaf151b721561d9
     .agents/skills/atlas/fixtures/mesh/atlas-mesh.json: sha256:547e72891e6c5a5e0fb39515830ec8f8cbc805d81d1e0fbf6c6692c78c5934cb
     .agents/skills/atlas/fixtures/mesh/stores/finance/SCHEMA.json: sha256:2335fd894358ea42580624f5a656214eff7c0827bea7bee2dfa9183bce04b104
     .agents/skills/atlas/fixtures/mesh/stores/finance/budgets/peak-season.md: sha256:4dda24ca7037230a672fb23c8ef57cb1d9d6c7339c8e5dbc38290802b416fde1
@@ -522,13 +700,14 @@ dependencies:
     .agents/skills/atlas/fixtures/search-nav-atlas/work/index.md: sha256:ae7c1193097931d3da1dace643d0c9a0ac30b1abd748fa754fcfbcd5e1d79ea8
     .agents/skills/atlas/references/README.md: sha256:e20a6da1311d84867f4516808a9f180b7ee5a4471d84e63bc4b899a4fd9f07d7
     .agents/skills/atlas/references/SCHEMA.contract.json: sha256:c8f4064759d08ab51772b53162c4790218c60c0d6013fe7e8a076edf37bfd9c5
-    .agents/skills/atlas/references/ci/github-actions.caller.yml: sha256:5f47d5c4238c30344a0f918656d224f3d4b366b2b9f5aaf9705a3a434272d7c6
-    .agents/skills/atlas/references/ci/github-actions.compile.yml: sha256:57881fac0418f3474bec70e71ecd4186b7e7c27f7bd2e5e59e0ebf7eb67b8d27
+    .agents/skills/atlas/references/ci/github-actions.caller.yml: sha256:bbcbe446d9750d66e68c0446652f9e275752f0def3539e621c8a81e05fe064af
+    .agents/skills/atlas/references/ci/github-actions.compile.yml: sha256:57dc3ebc5aaeb7114749685969ec4d1baf176c7464341734e2217b020898521f
+    .agents/skills/atlas/references/contracts/0.14.0/CONTRACT.json: sha256:2ada15cd17dfca9952e2a7fd2f06cd7245f279c0497cb1781c8446b97698c320
     .agents/skills/atlas/references/drivers.md: sha256:079e517317689083002c367d09881c31edbb3b0a0d9f80336b66f99cdaf49ea5
     .agents/skills/atlas/references/graph.md: sha256:1d57608ff8093acce6c41f74987209b202be36bde1e355b0fe799b22984b048c
-    .agents/skills/atlas/references/help/VERSION: sha256:232cca15f9cab0453d820d20649067576ec18d279ce3b1dc6d2931d1eb638721
-    .agents/skills/atlas/references/help/getting-started.md: sha256:40cb379b03680c9a83dba78474d43d2ac9c613344199de3ba806ea79ac1f0edc
-    .agents/skills/atlas/references/help/index.md: sha256:ad0dd7b3d9772f4daa4d25101edde84622dcd82fb6fa3a278358070030448d31
+    .agents/skills/atlas/references/help/VERSION: sha256:f8405a7330c287028d470c3ee3506f878f1ad85ed79c1d1adc19df2ff7398915
+    .agents/skills/atlas/references/help/getting-started.md: sha256:b5c9579c169530144bc6b74d82314eaa4bd1bdae3208644e5b6f953de29cc5ed
+    .agents/skills/atlas/references/help/index.md: sha256:6798ef52765c11daea133d82ade2f8035dcc42df4b5f8884370d3abc892ac447
     .agents/skills/atlas/references/paths/atlas-forget.md: sha256:21c9b8d7ccce923be4741f4315e35bf0bc95099afa7ca0c039bdf6e1dc272703
     .agents/skills/atlas/references/paths/atlas-memorise.md: sha256:ef197412d5d4b36ee4a3f8fa45645a7e87dee3135c57eae69d212846d77a68b3
     .agents/skills/atlas/references/paths/atlas-optimise.md: sha256:70b34a838d12e45df75b060d901daadb96a7cca93a5058dd801f473629ff446a
@@ -542,10 +721,11 @@ dependencies:
     .agents/skills/atlas/references/paths/memory-migrate.md: sha256:aac87e294247604a1985b3ee72a8e9cb608297b69edc6d9a4e3bcd7b1c5b2f08
     .agents/skills/atlas/references/paths/migrate.md: sha256:328f6654dd7cf54cd842afd562657bd1842b27d97d8959d1f96b804bbc0059f8
     .agents/skills/atlas/references/paths/mount.md: sha256:58f80e8376c82eea8f0e5264d7900d6621731f1f663db7ed5f2af2ab1672d2df
-    .agents/skills/atlas/references/paths/recall.md: sha256:14453339f7ffa62dd9738ba2a63464a481b71faf116e9354b4889ee2812d1b8e
+    .agents/skills/atlas/references/paths/recall.md: sha256:909693c03f9c680d12a962406c8d0f17a571ea7389a4a804f27b4d36caf8ebdd
     .agents/skills/atlas/references/paths/remember.md: sha256:6c6a770ebab3d306575d24d0cb5c809a215ff3e080885c8be77e24438cc81ab0
     .agents/skills/atlas/references/paths/schema.md: sha256:fd9f6ad42c96a626799fa701733f8d707e7ef1a335d4cb25b9a5992edcbb07e0
     .agents/skills/atlas/references/paths/work.md: sha256:cf2e2183f21d9b42c9a5e3c7115ad9a048ff8bb4a8f41ccc86c4a5a7d7bf911e
+    .agents/skills/atlas/references/raw-jdex.md: sha256:7db05d8e2653eb4b9c9d0596187a13724eb0f1548d3c3156bd046ddeb85b7fee
     .agents/skills/atlas/references/recipes/gated-memory-building.md: sha256:60b9c97018236bfb6a8971c65e0cce8cea8d3e582949318715b32c72e6fee4c2
     .agents/skills/atlas/references/recipes/terminate-wrong-path.md: sha256:a0c40342b6f2a74f842d3b0328ee0914dcee1fd25c18f11db46a47b7ec669e94
     .agents/skills/atlas/references/scenarios/atlas-agentic-integration-adversarial-v1.yaml: sha256:2f8c10dceda5e87f1e3d58d934dc6f4b554f73d00516591f2a0a3f98c94cfaee
@@ -586,85 +766,214 @@ dependencies:
     .agents/skills/atlas/references/templates/recipe.md: sha256:42e81fe44468ed94d2cda4ce99a253ec5a17c29fe70ced3a450135e67fefdd8c
     .agents/skills/atlas/references/templates/schema.md: sha256:60501bb041f9ebdee9fe38771122b2c0095ad56aee8b5dc3e28dcffc7947fbcc
     .agents/skills/atlas/references/templates/work.md: sha256:08b887dc2bad6baa2dcd50f11235f99419eca06658433c07cc0b99179ab5516f
-    .agents/skills/atlas/scripts/atlas.py: sha256:c7909ffcadbcf7ba09f1ceafd7bbd9c170e5f911a7629a697cdff835124f689e
-    .agents/skills/atlas/scripts/atlas_cli/__init__.py: sha256:a500bfcaf42aecb765a388dba72cbc2165c61934cc43d4c42b6ac8008cf3bbe9
-    .agents/skills/atlas/scripts/atlas_cli/__main__.py: sha256:bbcd327f6aceff0ebf32ec8e7e8d92112efdbbf17ab50522c05c0c7b12a91854
-    .agents/skills/atlas/scripts/atlas_cli/cli.py: sha256:ed21975f3b367f5d274d1c1964c0357058c3d24d7140ef89c7167ca101a62014
+    .agents/skills/atlas/rust/Cargo.lock: sha256:0ae863af4551003fbab1ecabac9c43fd3944252c7c1172e0f0af7eaad954b3cf
+    .agents/skills/atlas/rust/Cargo.toml: sha256:d5df6f790d3b825abaebadf68422782ecaea5c74570bcc75db6f0726eb4847b2
+    .agents/skills/atlas/rust/PARITY.md: sha256:1e743aaec15004de39597ac3ab8fd44c3f573f0f92006a2b716f7aadde2137bf
+    .agents/skills/atlas/rust/README.md: sha256:04357435fb9faf97fce8336d55b20e619dc5e3789cea43412eb2c1e10d2675c9
+    .agents/skills/atlas/rust/rustfmt.toml: sha256:e090969e99df9360705680cc0097cfaddae10c22dc2e01470592cf3b9787fd36
+    .agents/skills/atlas/rust/src/cli/mod.rs: sha256:df66c52db9fa8e3c5323ef5a9db1e294a0682575a5557319c274816d59e64254
+    .agents/skills/atlas/rust/src/cli/spec.rs: sha256:d8b106375b181aa76d3236b3e7977302b662aa8a39fc3ba63013f534162a555e
+    .agents/skills/atlas/rust/src/cli/textwrap.rs: sha256:a85e38c7894dd0816ddf3cdcbafdbaa70b6b3dc65a0899e85e2c0540728e69fc
+    .agents/skills/atlas/rust/src/commands/authcmd.rs: sha256:90538231e7d92d1c90f9dccb67534e990e9d839fe5ed35055f02b12f248a4249
+    .agents/skills/atlas/rust/src/commands/evidence.rs: sha256:33fc745d5fe7ff8a067ea9590e4ec576bd5259aa6a0a0bdd04c1659b2ecc6017
+    .agents/skills/atlas/rust/src/commands/graph.rs: sha256:bf411dec5f83512c534d9afeac0e1407716a7a9b2c0733a4b97f7366eb08d2fd
+    .agents/skills/atlas/rust/src/commands/idcmd.rs: sha256:3eec3405c94e3a1e2a60bf3479621c4748a1f740bc23f8ff1b363489c29472a7
+    .agents/skills/atlas/rust/src/commands/index.rs: sha256:cd71c5e662b738a55d46688548993770c8207b4c2e0cadc4741281feefa7f797
+    .agents/skills/atlas/rust/src/commands/ingest.rs: sha256:01cab6902e663df4521d2ec9700db2d83eda3f109faee8fa55ef39eb565073d5
+    .agents/skills/atlas/rust/src/commands/init.rs: sha256:f334660615ad5902aaabfb925d56f2bba09df51476c5e0385a56c69d5f94f844
+    .agents/skills/atlas/rust/src/commands/jdex_cmd.rs: sha256:29fac87342a660c5fb24843f4da9825cd2c455c918fae57848b2fe900cda58a3
+    .agents/skills/atlas/rust/src/commands/jdex_migrate.rs: sha256:62e19f02c50a11df4716724bd248e05a424a114ed81936a0a853ea2f0337a108
+    .agents/skills/atlas/rust/src/commands/memory_migrate.rs: sha256:ca4422e494571cfc38e053b0fb4d968152dc36a81a5838d6d36d46f027699582
+    .agents/skills/atlas/rust/src/commands/migrate.rs: sha256:ea226745d623ac79d5d8892b4481fbc1a671740cdb230da5a6701d2cd0d27919
+    .agents/skills/atlas/rust/src/commands/mod.rs: sha256:0f5e35c63e6216b41854861702abc52c1690929f45d735c8548f8b3c59fbc565
+    .agents/skills/atlas/rust/src/commands/mount.rs: sha256:3f44a39d98d347c787935bad5b830d1b5a4967e2291b232e6b10cbc8330b1524
+    .agents/skills/atlas/rust/src/commands/mv.rs: sha256:1475336b82bb1d7d2870e2a1868850bfaf45472403caea36026907fbdf7b6342
+    .agents/skills/atlas/rust/src/commands/mv_yaml.rs: sha256:d593a5efb848a295c3af3cb22c16a8009104f64e1fcd014fa2a0d3a2840ebdcd
+    .agents/skills/atlas/rust/src/commands/promote.rs: sha256:47a835170885e740e668f1938cbe13220d4893040c5509e661d46ab9e0fef164
+    .agents/skills/atlas/rust/src/commands/recall.rs: sha256:4444398827a707cbc79a551bbe4161ac70f3f524459416520f19d8266559444b
+    .agents/skills/atlas/rust/src/commands/resolve.rs: sha256:1f5d993720f67d64ffdcd23a460631bbd81119da4360452e28896cea93838e9e
+    .agents/skills/atlas/rust/src/commands/schema_cmd.rs: sha256:64f0543ba420009a4865fd6c1f671f34bde36aa4b761044709657abbcb3c8f0f
+    .agents/skills/atlas/rust/src/commands/search.rs: sha256:17f818b5c873a093d388a9e174df9c10868da81d5e394bce5cb3ad4129952da9
+    .agents/skills/atlas/rust/src/commands/storecmd.rs: sha256:44fb58b18b2a1ada44b28f9b0bc6a7609c5679e41e270bce589b92fb0ed29ae1
+    .agents/skills/atlas/rust/src/commands/validate.rs: sha256:fcbee7d87e677377d4bd5e5e3cb23d742fc49c7c39dd3810688f4a05a44d7225
+    .agents/skills/atlas/rust/src/commands/validate_checks.rs: sha256:2529f3071aeb02e5f701d78335db852b18a8e03a2e44a2152e199c5b6934cc0e
+    .agents/skills/atlas/rust/src/core/auth.rs: sha256:43cabfa0886da0db8f85aabdeaa2f848a8141ffc61ab245374bcf9ac3561d748
+    .agents/skills/atlas/rust/src/core/authstore.rs: sha256:c70b6e9c517ef1ae6fbf98839ff453a7c1d66397bc265b84cba677f4ba466337
+    .agents/skills/atlas/rust/src/core/bundled.rs: sha256:b509fb30299e0bf2acb34d6e42008a11a8b9d9ae3a57e63901025c61d67c96c8
+    .agents/skills/atlas/rust/src/core/capabilities.rs: sha256:7106484d979aac9c1493bc35b31da4bd0960b43c6333bf6e9cff5d10fba24d69
+    .agents/skills/atlas/rust/src/core/claimtext.rs: sha256:527b5d6e93869a360f29d8b1f20313d1b648e57d45e3ac8b605e0b52728c7f0b
+    .agents/skills/atlas/rust/src/core/compile_v015.rs: sha256:ea527b483c2c8f11f47f3f45a579a1a4362dfea5cf7b2a9137cd7c9b7f8c4007
+    .agents/skills/atlas/rust/src/core/deployment.rs: sha256:97c7cd4b114e5e4543e9683ab50009f30fd94bffbf36fe25187e92f5fa0fe0fa
+    .agents/skills/atlas/rust/src/core/driver_overlay.rs: sha256:da71df505a576fd4572a5d75431d7bf19de8a675b88867a828286f6fa5d689d6
+    .agents/skills/atlas/rust/src/core/drivers/fts5.rs: sha256:da2b8fb88344efaa2594be55620aec004224f575a2729d22e2bb063f3feabb58
+    .agents/skills/atlas/rust/src/core/drivers/mod.rs: sha256:0de683e60788eee76c9e0debaa254f5427388fff33953d15a023087da2b9e1d3
+    .agents/skills/atlas/rust/src/core/drivers/nanograph.rs: sha256:13b35fb1da43818f1d270e9b3c902dedf7ec8d9ad8035b80bc52fe347743637f
+    .agents/skills/atlas/rust/src/core/drivers/scan.rs: sha256:612e9b0623eb157e4ce5f65ab3bd1bc44fe45a620377d3ffa193ce065d902c3a
+    .agents/skills/atlas/rust/src/core/drivers/subprocess_env.rs: sha256:8f9f830c9f92a018c128468f45ebfd33303a02d782ed81ab86584f8179db9472
+    .agents/skills/atlas/rust/src/core/drivers/tgrep.rs: sha256:f4b79a597229ec3d56a7cb586b19742e543b3feceac5291f32c2bbbc95830893
+    .agents/skills/atlas/rust/src/core/eligibility.rs: sha256:590877629a695d7e2eca5014534b8be5849293221773fb1e1a4ae7fd9cead5d2
+    .agents/skills/atlas/rust/src/core/engine_preference.rs: sha256:ff29c3831674f654bbe0de0d0bb962d7e4ad9d0de84cc27084ec52199ef62c87
+    .agents/skills/atlas/rust/src/core/fleet_policy.rs: sha256:108ccb2cfae4e2f94e4f2c34fcf90dbb0f5efabfe2b8a56d4b0b30da0cbdd8c0
+    .agents/skills/atlas/rust/src/core/frontmatter.rs: sha256:f26215aaf1d7c4accbc1583b11a4e7492b6ccbb30df2309791c751d0fc9010d8
+    .agents/skills/atlas/rust/src/core/gitcmd.rs: sha256:aeb465d5dc31cbd055fadb9f168c0df77f63b8efd9fcd9e5b01e3250eb9f8952
+    .agents/skills/atlas/rust/src/core/github_driver.rs: sha256:a6d839bcc0a55206b43faf67943930f9f0ec8c74f9e4ea476b69ac6480beaca9
+    .agents/skills/atlas/rust/src/core/gitops.rs: sha256:5d29c0cb162841d73e96baffedf5d6896c2f673f51b808b707ef1aeefc933aee
+    .agents/skills/atlas/rust/src/core/graph.rs: sha256:8c1a194d205795fbabcded10d81f45284dd0f0cf4611d88d25f9224e89ea9a10
+    .agents/skills/atlas/rust/src/core/identity.rs: sha256:527ea7fd485b1583f9c20cec6a82cbd5686b364f06eaa5a21341ccff2a2a58c5
+    .agents/skills/atlas/rust/src/core/ignore_guard.rs: sha256:5e049ae95410be0388fe85726b4e05f88f2082baacddd7904ddc0d32dbf0dbc9
+    .agents/skills/atlas/rust/src/core/index_location.rs: sha256:ad4fe6209f73394e3eec62bb5369a5e2b77163d02f5ca143839c568c5b37d62a
+    .agents/skills/atlas/rust/src/core/index_publish.rs: sha256:ffa4d7f40d99003f01c45c20bb7932f1aa86110027b0603c897832efe2b7ff49
+    .agents/skills/atlas/rust/src/core/ingest_workspace.rs: sha256:1673ae82387ee4c4f725fcf13a4963d02e4e5a34c081880b8f819950f7d010e3
+    .agents/skills/atlas/rust/src/core/jdex.rs: sha256:8020e3d77ef09f7fea019834058c82c896c2c7fc04e4fbac4814167891b40909
+    .agents/skills/atlas/rust/src/core/jsonschema.rs: sha256:0411c0007d182a634d95b119113867ae892c3d3d51bbd8ec0cab326af2cda8f8
+    .agents/skills/atlas/rust/src/core/jsonutil.rs: sha256:565c6271d1acabaf7b261242d192a87faf0bd3d72f96d965dd74e86b952b4e81
+    .agents/skills/atlas/rust/src/core/madrid.rs: sha256:9bf0a8b1327db3c0594fd514f8d2ce01bdc452ac155747e4761a2a32226cbeae
+    .agents/skills/atlas/rust/src/core/markdown_links.rs: sha256:1700cd152d907465f8f2a57b4fc45bedaecebd7e3756b68ea1dfbd63a4c3eacc
+    .agents/skills/atlas/rust/src/core/mesh.rs: sha256:1d301fed8ac5ecb4829ee36a1a2f780144d562f1025b60dfd37a97d6edb6c995
+    .agents/skills/atlas/rust/src/core/mesh_recall.rs: sha256:8fcfec71385b50b411e21406331ecf390e28fb8a9b9e3795b5b902dd65719a80
+    .agents/skills/atlas/rust/src/core/mesh_scope.rs: sha256:8b27411ccd5f5b0538cc017f52e4e2a8109e6897576612f40dbffe49f5f15f28
+    .agents/skills/atlas/rust/src/core/meshfile.rs: sha256:51dbec9dc772e39a1373b3191af54bb1342a7868d165c2baa39b44aa22b00929
+    .agents/skills/atlas/rust/src/core/migration_history.rs: sha256:02857fd18bd46704484bd8b0e83a106edd51c24052d3a85fd06816c4820e1252
+    .agents/skills/atlas/rust/src/core/migration_refs.rs: sha256:c8f19007a36b50562038b5a9cc5234ca8fe80f42d1bbe492569b465c958df070
+    .agents/skills/atlas/rust/src/core/mod.rs: sha256:e7b73117cf70b0129c67dcece8d529d0057639d080e1ffdcb591988f0753dce7
+    .agents/skills/atlas/rust/src/core/overlay.rs: sha256:a32c2cfc29ecb4e89457bf690dfe170cfc93f28e4609b3e5f7001a3a83ccca4e
+    .agents/skills/atlas/rust/src/core/owned_lock.rs: sha256:8021b2a39c46fc15e28179d26163bc5e7e227accc5ce4e2c313e5ef72373bd78
+    .agents/skills/atlas/rust/src/core/paths.rs: sha256:265370a396ed63d57733ed9b427e15a08372d4bf05530fe439af209c8c86da84
+    .agents/skills/atlas/rust/src/core/projection.rs: sha256:c929a0e67987a126831bbf5be549219d2e263018f50268b74a9d03070e41cf31
+    .agents/skills/atlas/rust/src/core/provenance.rs: sha256:1c0d97ec7195fd37b39b6796921ec3d4e400eb909e3ae0a4ccff37e3fada55cd
+    .agents/skills/atlas/rust/src/core/pycasefold.rs: sha256:5468bf7f842ef243b5858152f54ae1751b0005364d1d698bb447801642771589
+    .agents/skills/atlas/rust/src/core/pydt.rs: sha256:b98d46bdf078bcb93c4dcdfdafdecd7c0fc936ad97c9222e12fa35a46f352156
+    .agents/skills/atlas/rust/src/core/pyhtml.rs: sha256:35fe955d06cf77d479befb9e6396b4e89fa528738cafe49abfe9c8869448d6b1
+    .agents/skills/atlas/rust/src/core/pyval.rs: sha256:4fe81d3b3f4e0a171f2f4ec894f7f36b81ee9672f15c9d9e82b07f249117cfb5
+    .agents/skills/atlas/rust/src/core/raw.rs: sha256:f57785fed797a1f1750705938352708c4f74b1f387f4cd558bbc5a54167a8de6
+    .agents/skills/atlas/rust/src/core/raw_util.rs: sha256:3b086f7e8ae402561b5888d70800cb59ec4971d3a719979cdf8bc526f40867fa
+    .agents/skills/atlas/rust/src/core/recall.rs: sha256:44349c6666b946b3e964269ecb3ce41a98cbaeb99cf9bbee327c12d6cf3d9b6e
+    .agents/skills/atlas/rust/src/core/recall_config.rs: sha256:de34d16bccf85c7d2bcbce60ee926495299c925c9f260cfd5eebd4973b11fcea
+    .agents/skills/atlas/rust/src/core/recall_filters.rs: sha256:87d8eaa5e34a3fc090bf8d63f183740c77f15e93bd1a26b99e346e66c5a9dd8b
+    .agents/skills/atlas/rust/src/core/recall_gate.rs: sha256:dfec207638eed4fa214c89e66dce19d56746179e4d843474b318704c7078428e
+    .agents/skills/atlas/rust/src/core/recall_index.rs: sha256:73a22c2bb046f62667f6f8605b6e651f2c3accf5f374cb25342e790db942eacd
+    .agents/skills/atlas/rust/src/core/receipts.rs: sha256:835361204c3bd0277387437d6dd69b89bf34561808b78d52df4196d5d27fee90
+    .agents/skills/atlas/rust/src/core/redirects.rs: sha256:3c941ac1df680d33379de5dfa853fd73d8802b56881e8436779b1d4a31f603cd
+    .agents/skills/atlas/rust/src/core/retrieve.rs: sha256:cba30c54c100898935ab16aacc4e14c05cbac3c58c6035b5717fa365bf397b68
+    .agents/skills/atlas/rust/src/core/schema.rs: sha256:3ebf9dd17195377757e325664b59b56db51208f0cba2d4268f7a85838b8d6a8d
+    .agents/skills/atlas/rust/src/core/schema_upgrade.rs: sha256:568950cc345dd3a99662bc6137fcb379614059a9b366530411820685643e707c
+    .agents/skills/atlas/rust/src/core/translate.rs: sha256:16a5669ea22b685bdf2dd3dd93c0fd61bb2f93a3d4073379a6c8cac3b642f70f
+    .agents/skills/atlas/rust/src/core/xref.rs: sha256:0f9911a5fa2fa55b251cb9cb078e5c0df34aa8f7b00111b461e195a09c66be70
+    .agents/skills/atlas/rust/src/fsx.rs: sha256:3bed8020a23117e095ff671928f1459b18d0337acdafbd6841a648e6d0ff09a2
+    .agents/skills/atlas/rust/src/main.rs: sha256:8d9cd99ce03e110f08ccf1f59eb72a568ac866f653c0e04e364ff88f0e04768e
+    .agents/skills/atlas/rust/src/out.rs: sha256:0b01348b0af262acb292d2297fe059be21b9de0b229be045a38f5008debc50a9
+    .agents/skills/atlas/rust/src/pyjson.rs: sha256:814de6b775f98b11d6f131325e09447c4c1fb19f4363a303d5ef1017e491b047
+    .agents/skills/atlas/rust/src/pyyaml.rs: sha256:d33eabf88b1a55d4a8307ef36dd5ced02258989a672b03890a8e7408ba051f16
+    .agents/skills/atlas/rust/src/pyyaml_dump.rs: sha256:9cfd1f4d9ebcf53a07fc50b5f3a60bbdff44596a1bc901203d576fc660b38520
+    .agents/skills/atlas/rust/src/util.rs: sha256:11aa4cf420b026397de4033b42b882a189d774ba6f81908f05076ba0d5f4c7ff
+    .agents/skills/atlas/scripts/atlas.py: sha256:06145fa1e3c3e23004a0a3aa6f33e5329978737a68955247848251d14c8abf1c
+    .agents/skills/atlas/scripts/atlas_cli/__init__.py: sha256:41ca8b0a91e53c1ad3eeab2f81434a75af276be083d01b82723773b4025dc5a6
+    .agents/skills/atlas/scripts/atlas_cli/__main__.py: sha256:5f4625e2cb3efdfd301b6ae562dcc1fc69e3138593f8ba2144da0de9d177600b
+    .agents/skills/atlas/scripts/atlas_cli/cli.py: sha256:ea44c4ec48ccae95fba3fc0c2a143fcbbb2788619450424ebc3cbc4d1aac5c7a
     .agents/skills/atlas/scripts/atlas_cli/commands/__init__.py: sha256:ece7a95cd9e523f10dd5dffa8f3db6b7a6a57e1f3a0a4f1469069e5e2ac8f7ef
     .agents/skills/atlas/scripts/atlas_cli/commands/authcmd.py: sha256:ff5b8019d8bb7716c2612a664dbeaac1f36568db3d17497f1d120757ca3cffa1
+    .agents/skills/atlas/scripts/atlas_cli/commands/evidence.py: sha256:d7df88063e28c3183405c259919e7e5de53ef57a5b4f49cc9a4fa91d660f8687
     .agents/skills/atlas/scripts/atlas_cli/commands/graph.py: sha256:dba691bfe007cc8ee40670951726ff94739d4562afcd80ebba9e19d9b60def21
     .agents/skills/atlas/scripts/atlas_cli/commands/idcmd.py: sha256:0529a418354afa653e5030cd36a5c807e38916187dbdc84f113da9527e4d7850
     .agents/skills/atlas/scripts/atlas_cli/commands/index.py: sha256:27c8dbe7b20b6295acb88b3d1fe121495831065fb19d106bcd0cd6c0b41535e1
+    .agents/skills/atlas/scripts/atlas_cli/commands/ingest.py: sha256:73b6d2ea202bd97be92209c133b4c9a1359a8e888ced54a277e90bdca6f0f1f4
     .agents/skills/atlas/scripts/atlas_cli/commands/init.py: sha256:2c398341c6de5f4f65e9582ecab02ca01531a91daff9d47520b16f8ed366b992
-    .agents/skills/atlas/scripts/atlas_cli/commands/memory_migrate.py: sha256:07a6c42d10007f3a8699bb0f5560678b6ca838d276ee0063e0e2ed047873ad1e
+    .agents/skills/atlas/scripts/atlas_cli/commands/jdex_cmd.py: sha256:67b6f0af6686badce54049b80768b6b18d50cbd5b5335dae53a28499077794e8
+    .agents/skills/atlas/scripts/atlas_cli/commands/memory_migrate.py: sha256:fb372b4a1192f01588c75d7ec6006fd0378b9dc480082bb41bfb493ff06e1106
     .agents/skills/atlas/scripts/atlas_cli/commands/migrate.py: sha256:902c8549937ed4c0bc2bca99d9456bd807d3aa00b06172675cb1708ffdf87abb
     .agents/skills/atlas/scripts/atlas_cli/commands/mount.py: sha256:2cd5918cef44c9c8bcf9d164204edc3ffd7c9bf93f722a7f89f1b88d46f80e6b
+    .agents/skills/atlas/scripts/atlas_cli/commands/mv.py: sha256:98d477d50057b3cbe80c894a2778e601e23d5d35a671c9319b844c8139fb2e87
     .agents/skills/atlas/scripts/atlas_cli/commands/promote.py: sha256:f583ed8fc226bc364bee40d78ed29ddb395caf0225212ca63bb671d84004c52f
     .agents/skills/atlas/scripts/atlas_cli/commands/recall.py: sha256:60801ab958f04972362497aabc31e7f51b9630fb6efa887520718a3e98c08be8
     .agents/skills/atlas/scripts/atlas_cli/commands/resolve.py: sha256:58d8a5627922e49c26bb3130406c6a0c425dbda644919420d9bb4b432f91c4b6
     .agents/skills/atlas/scripts/atlas_cli/commands/schema_cmd.py: sha256:921af9148855f2c1960d21c7f1a4b8b8ddc65c0cb826e2e556bd244353cff9c4
-    .agents/skills/atlas/scripts/atlas_cli/commands/search.py: sha256:50f88cdedf6dcfeeaf80e828f7662081ac824d37002589c9392960dfe46bb018
+    .agents/skills/atlas/scripts/atlas_cli/commands/search.py: sha256:4b5b7774c55316dc60874a7af319bab766a684fb256b2215298ebccc98a0c040
     .agents/skills/atlas/scripts/atlas_cli/commands/storecmd.py: sha256:1c00b85dea0a7ebde60b63aac985daa4aecdcb18a504409e29b6a21fe80bc43f
-    .agents/skills/atlas/scripts/atlas_cli/commands/validate.py: sha256:ee8b684a07c9c781bc09e03272695c722710a3def5a680f6df7f99a2818f95a0
+    .agents/skills/atlas/scripts/atlas_cli/commands/validate.py: sha256:44aa8dad5f39c3d6f187977ba071b131fcc71156b4bffee64f672d4025621391
     .agents/skills/atlas/scripts/atlas_cli/core/__init__.py: sha256:19cd6d558710fa9e9388f28f427cf15bac0af1f898d0930e368ad980617db62c
     .agents/skills/atlas/scripts/atlas_cli/core/auth.py: sha256:4334bf80484fdea2b26003ef4c28ab8a4895d2c9e2db3eafc7b5c94f43ef517b
     .agents/skills/atlas/scripts/atlas_cli/core/authstore.py: sha256:9d7330cea4247873e5ad225c8e5c2ba1ffced421fc012734bef5f4912f2692e9
+    .agents/skills/atlas/scripts/atlas_cli/core/capabilities.py: sha256:d1ecfc5ca5015eb5670a6b7edd3f9a687f754cff81d92d79591fd670a8d3c993
     .agents/skills/atlas/scripts/atlas_cli/core/claimtext.py: sha256:4ee6d0ec8c2e6eb48d5bb778f8c56485999e8aaaa8f0e117702823e9bd8f7a9b
+    .agents/skills/atlas/scripts/atlas_cli/core/compile_v015.py: sha256:4d2c5baf4e8ef3a86112ecaf7afec88389cade5eb30494bda8c126117428905c
+    .agents/skills/atlas/scripts/atlas_cli/core/deployment.py: sha256:6067580acfb086eee1d347af3c7b1a53533288deae37acdec0391b75fb0153ed
     .agents/skills/atlas/scripts/atlas_cli/core/driver_overlay.py: sha256:4e6008840d09128601f2bde18b651dce373d6a3eab015a713ca7f9c438fd5b60
     .agents/skills/atlas/scripts/atlas_cli/core/drivers/__init__.py: sha256:b5d7f6d83e8bf5d2196dd671bdba80d49726508d8f98c1a513b90b63e40d2568
     .agents/skills/atlas/scripts/atlas_cli/core/drivers/fts5.py: sha256:06091d7d59f08ea2a7a564cacb24d0bbd2b243fcba2916a8125e497ac8630783
     .agents/skills/atlas/scripts/atlas_cli/core/drivers/nanograph.py: sha256:75903dd66d10ae5b173b4aeb6d17741d4caf665695fd48d846e319ce76453fe4
     .agents/skills/atlas/scripts/atlas_cli/core/drivers/scan.py: sha256:0eb1f0eb8c77d71c2894bc02492f728ee27661ca5876c4cce9c3aa5d79c961e3
     .agents/skills/atlas/scripts/atlas_cli/core/drivers/subprocess_env.py: sha256:8997fd8907779a7ac8166df54a0fa6d17cb829304bb38ee62a1c398974d1b65f
-    .agents/skills/atlas/scripts/atlas_cli/core/drivers/tgrep.py: sha256:c03eac1fdfe4ca0ca86168cff8d69ce7fa14c6ab541dac271f007dd3c7a8fede
-    .agents/skills/atlas/scripts/atlas_cli/core/engine_preference.py: sha256:c5e464fa5ec4c87a1bcaad64d2f271d9accac4cc0624c1778a5bc100c82fc909
-    .agents/skills/atlas/scripts/atlas_cli/core/frontmatter.py: sha256:b94b647867a3ef22c84ec734b2a76be3b8ae32658e17c0a42d06a726ed76235d
+    .agents/skills/atlas/scripts/atlas_cli/core/drivers/tgrep.py: sha256:642229eb3a403a0921abfcd163faeae931e1d720de3f31a755c0cf85ae1bd0dc
+    .agents/skills/atlas/scripts/atlas_cli/core/eligibility.py: sha256:45de1735e9e1b68bb2b8c371eb008c3f0a658bad299ae39383741e1fdac10f50
+    .agents/skills/atlas/scripts/atlas_cli/core/engine_preference.py: sha256:4901d182ec42c6e89ea77f27577bae53559d6a5663e9788f9255d79ca11315bc
+    .agents/skills/atlas/scripts/atlas_cli/core/fleet_policy.py: sha256:d1d688b2326bfff1f21f7623a51407be5f07bc7ee51fac03364c95ebc57ac47c
+    .agents/skills/atlas/scripts/atlas_cli/core/frontmatter.py: sha256:03e38c20dd7f523058cc369dcc7a00a4e728d29e62430a658cc2c8a1b0d4a9ff
+    .agents/skills/atlas/scripts/atlas_cli/core/gitcmd.py: sha256:f55fb6e107c16726770fcfd3669d6e47ac55b67fa0bb30a259325b8b46e11d89
     .agents/skills/atlas/scripts/atlas_cli/core/github_driver.py: sha256:146ba9b544c98bc47152bbc184102c3d134e1e79aa301e5a853750d4500081cc
     .agents/skills/atlas/scripts/atlas_cli/core/gitops.py: sha256:b875d6e9d4f9a9e7abcaadf57fe8c50dd346592da35688c1db708e5b97ff5738
     .agents/skills/atlas/scripts/atlas_cli/core/graph.py: sha256:71e6a46ff6f959a795fae6d451ef7de6e434b242ac1da9eaca254ea013bee87e
     .agents/skills/atlas/scripts/atlas_cli/core/identity.py: sha256:5bccc4dc63db6a340219e9263c7ee1b2ceb82d47707ef20ede2d4381ccfe0d2d
-    .agents/skills/atlas/scripts/atlas_cli/core/ignore_guard.py: sha256:46220b724df42932deed51fb68630f63a7113eeb43a027ae2959305e02c63373
-    .agents/skills/atlas/scripts/atlas_cli/core/index_location.py: sha256:20a4392ba8e78e9b487ab1ee5c54f7b0d005784b220e45a42f004f486f15d6e8
+    .agents/skills/atlas/scripts/atlas_cli/core/ignore_guard.py: sha256:4c4e462b9b66d054d7951d0eb9fe241547282a50f01f6578c0152691f1d61a06
+    .agents/skills/atlas/scripts/atlas_cli/core/index_location.py: sha256:d5e9fdb3f5fd7fd74b41d7d8e932deb435faa40d354a1cf79cdb6b8f2a509cbb
     .agents/skills/atlas/scripts/atlas_cli/core/index_publish.py: sha256:a892457a740e3bafedce636e9d8258dda86d358ccd28534dd80faf528aab1b80
+    .agents/skills/atlas/scripts/atlas_cli/core/ingest_workspace.py: sha256:4a8eb6608e53a0a2ed1e531ade75c21fe25673f3280ef6167a2b60fbca9a470f
+    .agents/skills/atlas/scripts/atlas_cli/core/jdex.py: sha256:ddc52b26f46222cfb21188f0060900e9c506e99ef889b6122d2e616f6d6f2fd2
     .agents/skills/atlas/scripts/atlas_cli/core/jsonutil.py: sha256:0bf90d9a66c97ade415c6b1ade37da57f6c6f8e67bb54cb97fbc8b17678fcc88
+    .agents/skills/atlas/scripts/atlas_cli/core/markdown_links.py: sha256:b91f640121fb4965faf56b99206ac014f3d2e631a514d389487cbf33f4bd5685
     .agents/skills/atlas/scripts/atlas_cli/core/mesh.py: sha256:bec4a5e3ef26f3a05d7edde4545c6e618012c9715495dcf13e54bea000bfda71
-    .agents/skills/atlas/scripts/atlas_cli/core/mesh_recall.py: sha256:3fd17793c0b7f6dce7e8e2ad1becf5fa8a0608dcf33f8f0921fd082cd856bcf5
-    .agents/skills/atlas/scripts/atlas_cli/core/mesh_scope.py: sha256:f306d84bf654812c619045cf30ba4b38d4ba40bb6afca99b70f2a3be2c61d18c
-    .agents/skills/atlas/scripts/atlas_cli/core/meshfile.py: sha256:9c95191523b032bc16a66d1ca0e1cfdb5cbe9c234fffb0302c399bc038fbea83
+    .agents/skills/atlas/scripts/atlas_cli/core/mesh_recall.py: sha256:0be2b03732dfb920aa2f77a62d8b04f880a1ff27ee2fa69e563d6a60c4ce7849
+    .agents/skills/atlas/scripts/atlas_cli/core/mesh_scope.py: sha256:8bf2483c577c88095107666b9bc2989a67a5aa149d84a5a1eb29dde0e1dff01c
+    .agents/skills/atlas/scripts/atlas_cli/core/meshfile.py: sha256:ca3b0db71a06b9c263a5ba401c4bc2deb8f3dbd792bb933854ab17cc7a36597b
+    .agents/skills/atlas/scripts/atlas_cli/core/migration_history.py: sha256:c4c55c32ca22da9191f0ac761a11493c5041dd68ec961f3f9ad8001383daeb8a
+    .agents/skills/atlas/scripts/atlas_cli/core/migration_refs.py: sha256:be1448a4826a110d452c34cdb76922161a9d2a8737992727fc668243ee98ac64
     .agents/skills/atlas/scripts/atlas_cli/core/overlay.py: sha256:b4587527ef0f8c8533ec6b5371fafce3cc25fc0bd8feb3bdac637c131ff55db1
     .agents/skills/atlas/scripts/atlas_cli/core/owned_lock.py: sha256:f574ab6c3278da635e43136ceb54a72bff90765902b562d70bca30ae97700c5b
-    .agents/skills/atlas/scripts/atlas_cli/core/paths.py: sha256:9a12cf20b8721d1ab673630beecf2fd1e7de97ba53976633325c94735ce6caa8
-    .agents/skills/atlas/scripts/atlas_cli/core/projection.py: sha256:41ca6ad52e9de51e002c9ca451971e6c197bd60ea77e6a2b4995b32cc28dc8e0
-    .agents/skills/atlas/scripts/atlas_cli/core/recall.py: sha256:cea668530b407223cab9063a4db2d9a043d7e25accc3dea1e18a8063ca6f365a
-    .agents/skills/atlas/scripts/atlas_cli/core/recall_config.py: sha256:a69652a3575f3e92f584dc17ec5360352c8cd12473dfa5ce5fb9354b96a94513
-    .agents/skills/atlas/scripts/atlas_cli/core/recall_index.py: sha256:f1dcb990f6825796386ac492145663e3b46a68cd4b5fa8823857dca3f87e60c6
+    .agents/skills/atlas/scripts/atlas_cli/core/paths.py: sha256:a73f2311448042e38376f42df61caed5b2a7af5fff49c68786363148f4d0e039
+    .agents/skills/atlas/scripts/atlas_cli/core/projection.py: sha256:6f9477abd013e10a88bd5ba21660a9baef8019d3403a793e8dfdda31e3040f55
+    .agents/skills/atlas/scripts/atlas_cli/core/provenance.py: sha256:fb316a9f89662f917daaa50fb0f60f7c5da284f0f919b0a24d54e29e272de0ae
+    .agents/skills/atlas/scripts/atlas_cli/core/raw.py: sha256:cb3668b874db6ba9f28ac87b35c6f458e970b8ed5cf11e84ef5c72860a0835cd
+    .agents/skills/atlas/scripts/atlas_cli/core/recall.py: sha256:54ebe863e20f274b6221413b75a8e4ae3b6c850f6be160cf527a23baa8ab76b0
+    .agents/skills/atlas/scripts/atlas_cli/core/recall_config.py: sha256:4b1e3786f6eef4573953bf5235c316c4cd9832457bdc547f29e98a632402d51c
+    .agents/skills/atlas/scripts/atlas_cli/core/recall_index.py: sha256:299b1bf146cc7026034638dc7bd6039e8b1b95eac207f7a50c0b8b2fc8d1ea7f
+    .agents/skills/atlas/scripts/atlas_cli/core/receipts.py: sha256:fe4c2f85ce357167b80e80c164c3ed3417f1fec137821a18c18fd644aa27890f
+    .agents/skills/atlas/scripts/atlas_cli/core/redirects.py: sha256:6ae74e19e06e6b3fd0a1875e44514f580499c2ada9d2e7e861d22d86da199bc4
     .agents/skills/atlas/scripts/atlas_cli/core/retrieve.py: sha256:502dd361c9a6c22408fe3f3f9f53152c2ffa4e77a4321c2275e5be7904b751f5
-    .agents/skills/atlas/scripts/atlas_cli/core/schema.py: sha256:d3f955e2cc89f6e6a3ac5b941f85cdb16119497890328c98070fc3938f1af48e
-    .agents/skills/atlas/scripts/atlas_cli/core/schema_upgrade.py: sha256:3378932c9d99e3e8c5b1c33298fe4c4e5062d660861da7c81a063010cd87b1cb
+    .agents/skills/atlas/scripts/atlas_cli/core/schema.py: sha256:7a76b1169e6bb80eed2a108c2bdfa331ff05066f3136e446fb556ad26df10995
+    .agents/skills/atlas/scripts/atlas_cli/core/schema_upgrade.py: sha256:df290a4c55c59817583cba8d210f14661161c57b267720ff1c6b567916ee87b0
     .agents/skills/atlas/scripts/atlas_cli/core/translate.py: sha256:c9a34e68b02766bd2965d05522345588a110cf04dd56af9ac79d97d0d503d565
+    .agents/skills/atlas/scripts/atlas_cli/core/xref.py: sha256:6e6ebe47abf19ed67a3f8f5986a7945e20fb4e8c9fa137a29d7f837ee77bc557
+    .agents/skills/atlas/scripts/atlas_cli/experimental_rust.py: sha256:22dacf089ea465cc2ec85827c24c5da4859dd36e83bbddb4d9a941f6875bdea2
+    .agents/skills/atlas/scripts/atlas_cli/rust_binary.py: sha256:57c95ca725347d2e8026e3479e1c280f21e1589cf6dcf7c7f74b65b81dd0277b
+    .agents/skills/atlas/scripts/atlas_cli/schemas/admission-receipt-v1.schema.json: sha256:af774534ef798d19b44cc4486994c16818c0fcfaa469fb3fd90283d45c4ddd42
     .agents/skills/atlas/scripts/atlas_cli/schemas/atlas-mesh.schema.json: sha256:5c7b48413b19fb42c4ce28f01f792b33b7b1d41fc92874856822c4bc85f3308b
+    .agents/skills/atlas/scripts/atlas_cli/schemas/capabilities-v1.schema.json: sha256:2567240ba75063f55c1b3dd8d895661728f17cc847c4edc7cc032163a9b7e7b0
     .agents/skills/atlas/scripts/atlas_cli/schemas/contribution-v1.schema.json: sha256:cd01afff493bab965daa6d69c4c52b1d29293325a7606671d9b211c237646f93
     .agents/skills/atlas/scripts/atlas_cli/schemas/recall-v1.schema.json: sha256:085298464d6808d296e75395b8d6ada2e87241b5f8a3c15568c4cdae0f6129e7
-    .agents/skills/atlas/scripts/atlas_cli/schemas/store-v2.schema.json: sha256:83b141e8173a392e3923f92cd3f9ca62b083dcea3faeec46df63855fa1921409
-    .agents/skills/atlas/scripts/atlas_optimise.py: sha256:395ebacdeeab1c2f48391374e5d1c5c47da2e1d27acf76c19bb5e0daa2562f95
-    .agents/skills/atlas/scripts/release_readiness.py: sha256:264f2d28837c178f0e8b3e6e13d9182e29269a756af71332fc960a7ceaa50bd2
-    .agents/skills/atlas/scripts/requirements-ci.txt: sha256:ae85d8718eb3d9e2b49f97d7c821e900cd4784f5f70111b67dc5f3581e794042
-    .agents/skills/atlas/scripts/requirements.txt: sha256:24d910127a46e467fe5906cd2eb3f4bb236b351de697b430c271288ae81de552
+    .agents/skills/atlas/scripts/atlas_cli/schemas/store-v2.schema.json: sha256:5fbeca4521bc1cde6e4accbe6b55c908736b7e6bbea838d91c79a0d43c8bc1d9
+    .agents/skills/atlas/scripts/atlas_optimise.py: sha256:7e4bf7eefc261620c307a8d2c680267455ae67aa6569effb8e708912c3e68127
+    .agents/skills/atlas/scripts/install_rust_binary.py: sha256:ca9033b499257761898c10fafabf7ece32765acfa34086c099ef678896fc8fca
+    .agents/skills/atlas/scripts/release_readiness.py: sha256:b9a7f9f2f14a50fad81c5272fbc1c4f3cc158205396abdc987c219570d74407d
+    .agents/skills/atlas/scripts/requirements-ci.txt: sha256:0c48cc443e57ad7e130379c1bf08e6c69b16af6c5ea5e6fe963ae0360db68d99
+    .agents/skills/atlas/scripts/requirements-rust-release.txt: sha256:f03ae9ebfcc9e43478ce8456994dac45389b4e13e1c707d6401f7973138541b1
+    .agents/skills/atlas/scripts/requirements.txt: sha256:3daee6e8c0d135a4c63c7e9ee838d5e9450974c368997a3f87eb13840b762244
     .agents/skills/atlas/scripts/run_tests.py: sha256:1d7c458d8c47f48d7565da3960a853f9d3a21783b45360b682b147c05bdece55
     .agents/skills/atlas/scripts/test_activation_cards.py: sha256:19649aed7b2a03eb88098a4f18cb9a696aa0f0259075d80bedbf937bd9a08a4a
-    .agents/skills/atlas/scripts/test_atlas_optimise.py: sha256:7b6fb969a272443dc3d1996c1ba124529c6db4b06f1fd7dfb63caf06f2482e15
-    .agents/skills/atlas/scripts/test_ci_activation.py: sha256:880901feb28f1441f40f7c10d9ae9e8de9601516d205745a9f45bd75bf418814
-    .agents/skills/atlas/scripts/test_drivers.py: sha256:a92a668e7a726ae666cba18e672e1e0510d3cdd96b4793793cb4d5f89efb9fa5
-    .agents/skills/atlas/scripts/test_engine_preference.py: sha256:9529b7b4dfe33c68e55f450ea020bdcf074c4acffa70448af17b98b4099605c5
+    .agents/skills/atlas/scripts/test_atlas_optimise.py: sha256:cac5a0ade8727ad765ebdeeff78e3858a319515890c50c782c09d701e2636a86
+    .agents/skills/atlas/scripts/test_ci_activation.py: sha256:1444725b42af4b7248d1d3d2971574214b9f9c7746a3007c4ea3d335955b9531
+    .agents/skills/atlas/scripts/test_drivers.py: sha256:0cdc6ae422173909d73a12d319fbdb641071539e5a61640799b9e19d8ec3f4e1
+    .agents/skills/atlas/scripts/test_engine_preference.py: sha256:704ae2fd6ead7ba91116543ef5a504cfd39acbc2a1c7ba77d4922c218ae433da
+    .agents/skills/atlas/scripts/test_evidence_cli.py: sha256:f010fcd9541154a673d00d0646ca378e1a084cbcd5f4561dc4c8f5111c0a982f
     .agents/skills/atlas/scripts/test_frontmatter_v2.py: sha256:86aa40a8197e1958c8c7221d46752406aa949c8a950f9e8498c1b0e740bad5ce
     .agents/skills/atlas/scripts/test_fts5_unicode.py: sha256:41b476315594161b6dd95ec2fe7bc2abcfa28708468c560a603ada6eb3fb2608
     .agents/skills/atlas/scripts/test_gitops_auth.py: sha256:a1dcab2835fe181f33d5d737b9a9ce09c9cb5b34851950daeae6d47e30b2ee7e
     .agents/skills/atlas/scripts/test_graph.py: sha256:d264f9282d9cf0336adad9970c00d265095c0817975314506a45f5819a7dcc77
     .agents/skills/atlas/scripts/test_help_paths.py: sha256:9d6a5f74c4e95d5700f3b29500b3f3b40a89dd5835899f854d57fdf380e06f2c
     .agents/skills/atlas/scripts/test_index_cli.py: sha256:6540f5d5212a4e2e12e29b533b7124c613a8bd1b9ff1c4e20a20cf80504cdbef
-    .agents/skills/atlas/scripts/test_index_location.py: sha256:05463dae352003a77ecdb55edc09938b460a06c1bdfe94ea8144e1ba881e56e6
+    .agents/skills/atlas/scripts/test_index_location.py: sha256:09923f1240580583fd23c657fd8850a7be54dd3cd9148695064d0b2f69d6121e
     .agents/skills/atlas/scripts/test_index_lock_ownership.py: sha256:b5acf5a044b8bc609fd7e0d235f2b7d2cab282b12ca73588a075c7656c348653
     .agents/skills/atlas/scripts/test_index_show_mesh_root.py: sha256:a8778fc82c08a99fcdcf487094af09dfab21a95eb5cd0f3335282f110ad6b75c
+    .agents/skills/atlas/scripts/test_install_rust_binary.py: sha256:ba7cc3ce717817544ac881618dd568b6689b2b4dd81176f23920e53061338401
+    .agents/skills/atlas/scripts/test_jdex_capability.py: sha256:c726f7dfef9b13f1f4be63eef0217b7427e496fba2dd86d3e6037a3f43861115
     .agents/skills/atlas/scripts/test_memory_layers.py: sha256:6f50cc6dc306ef596ed774f63c8ec738a896f5ab3384a03d4678bd84bcd7104d
     .agents/skills/atlas/scripts/test_mesh_config.py: sha256:53205516b60848a9b4e7806dca7530bfed6bbe10bee57a592e9d9eb6d4432bde
     .agents/skills/atlas/scripts/test_mesh_members.py: sha256:30b918ed5c2634e0e978b78ef8f6305325045fd1a08aa9bff9e4b4a75b7a79c6
@@ -689,25 +998,64 @@ dependencies:
     .agents/skills/atlas/scripts/test_nanograph_live.py: sha256:ccef527342f37663935892445aca37c5f9c9c4300aa881a9c341d4746f44f2e0
     .agents/skills/atlas/scripts/test_operator_skills.py: sha256:88b7a3da27b2b13b30016b8743e45b5fc7bf1a1ecebd658420eb7d3e21dafdf3
     .agents/skills/atlas/scripts/test_overlay_extension.py: sha256:4a5b3857a1d5de9e35e54703cb11c3d4fbec2ffc48ed203c6a0d4b8d15a0a880
-    .agents/skills/atlas/scripts/test_recall_bm25.py: sha256:9660ce781ac6c1f09ce0f7882a1c6d67eb1f322abfc3871d31f1952577c6f96d
-    .agents/skills/atlas/scripts/test_recall_config.py: sha256:d779091ef2c8b5d26607ad0a3249796b5cf6c4b7abd572d5e00e65acd8eb4e9e
+    .agents/skills/atlas/scripts/test_pr84_regressions.py: sha256:f33a425347900d711ef74de512c97fc891bcb077c22048af420035db144c78d0
+    .agents/skills/atlas/scripts/test_pr84_round10.py: sha256:3f05c2954aeac5a3775bd55831b2025399f82376681ac3b495d2b9fd2c0f71bf
+    .agents/skills/atlas/scripts/test_pr84_round11.py: sha256:061162b43b4c930b4e465eadb145843089250db332d2b71234e48bc882400936
+    .agents/skills/atlas/scripts/test_pr84_round12.py: sha256:900bf02bca4dca84d4538856d5e2d8b6dcdd063de849c3867a21af8548a76669
+    .agents/skills/atlas/scripts/test_pr84_round13.py: sha256:757cafd20ae51f243225dbccbdffede755ade1305a2d5517f9b9a58da804dda6
+    .agents/skills/atlas/scripts/test_pr84_round14.py: sha256:81d4a6c8bce243c5ff00a91cb26edf91e0e8241687c85b7a8147b8ad1bd966cb
+    .agents/skills/atlas/scripts/test_pr84_round15.py: sha256:1adfc5ae350793dfd8ff797f0ff742ed3d3756c5f780bedc04480efd3467349c
+    .agents/skills/atlas/scripts/test_pr84_round16.py: sha256:b3b8c0f5d44263cbd226c5cda1eaa80bd9ef79086152bee66fd97f7771a79249
+    .agents/skills/atlas/scripts/test_pr84_round17.py: sha256:e8f4d64ca7358550076841e71df647de23e20637f8101b1d8d942dea4c1ce0c2
+    .agents/skills/atlas/scripts/test_pr84_round18.py: sha256:6fc8364b0ca89a42d0771ac7b434224349b773edb6b8b96c70e0a7b22cce7e18
+    .agents/skills/atlas/scripts/test_pr84_round19.py: sha256:dac16b8af553fe68e04b5da9c5823bb4743a0093ea4cf9ac96c1f71f853850ef
+    .agents/skills/atlas/scripts/test_pr84_round20.py: sha256:9a0efd8b6a6f253da56b5d1e0bd1bce0934c9a8cbb98ed77f6e372e26dadfe22
+    .agents/skills/atlas/scripts/test_pr84_round21.py: sha256:14769d095f5af68cc6e26d4242adc28faf23b86dad53430c5a1e5d18f29f538a
+    .agents/skills/atlas/scripts/test_pr84_round22.py: sha256:a6d14136fbf1c67c31cc9a9f6942e96c08f6512a3e14b3a68d8cdef707d2a1e2
+    .agents/skills/atlas/scripts/test_pr84_round23.py: sha256:0ae872e8a11d46272388fa9f65e7175b153a41efcc6696815cd390c09ecf676a
+    .agents/skills/atlas/scripts/test_pr84_round24.py: sha256:fdfbd575735327eb4439981dd947961a4a42a5eb2941b2f10025594966fea4f5
+    .agents/skills/atlas/scripts/test_pr84_round25.py: sha256:053c13d8648ea0d2b2cb7538bfcb522bedc26f80d3f194f422bd6f00d2ab0261
+    .agents/skills/atlas/scripts/test_pr84_round2_jdex.py: sha256:14178ec7e34dd7e1a9d093b5ca19d429d853361a5b1a55b7513e7e23b26f0a4b
+    .agents/skills/atlas/scripts/test_pr84_round2_policy.py: sha256:fc8992c2389971d5b6e57425f730c806ccfa46c83a08b6f19ce1ac18c8853a13
+    .agents/skills/atlas/scripts/test_pr84_round2_raw.py: sha256:f8391f373537050251a078c9ad91bf355c277892c1d2e6df9db82d4e3b60fada
+    .agents/skills/atlas/scripts/test_pr84_round3_jdex.py: sha256:4cf90d84b2ac9ff87305c15fbe4d604c754cdbb1a405f1aff71f76fcb522fc12
+    .agents/skills/atlas/scripts/test_pr84_round3_policy.py: sha256:b6330e9bc3d8b6bd1c1782748c9954a80c7f2250f4a766b9ce94886fb1e0e35f
+    .agents/skills/atlas/scripts/test_pr84_round3_raw.py: sha256:49ffc8da138e6592e2a74feb4b6804591caeb4f8d2770dfe1bd89e95e72dbbed
+    .agents/skills/atlas/scripts/test_pr84_round4.py: sha256:fe6821eb254d6c2334e1896b8b4f7f2040d6c45e8c0233793f17cf72d9c97642
+    .agents/skills/atlas/scripts/test_pr84_round5.py: sha256:96f801f167d8ea95032f438235dac57fca7f59ad9a594a7bafc84158c49a5ddb
+    .agents/skills/atlas/scripts/test_pr84_round6.py: sha256:a1ac493d1062aff74f8e7539589c1a6f066535a0bcee8b9297682d09934b71ef
+    .agents/skills/atlas/scripts/test_pr84_round7.py: sha256:d9c5856e752b60adb27e222ceb582423398bd9d8990d94c78f329f161498e752
+    .agents/skills/atlas/scripts/test_pr84_round8.py: sha256:a19d0702323111ec2362eca34515fe984a631b06460b8cc85f47add0cc590aec
+    .agents/skills/atlas/scripts/test_pr84_round9.py: sha256:af83c4404c12057f03a25a9c60c924ac703134ec9cf69d162739feb10ed1bda5
+    .agents/skills/atlas/scripts/test_recall_bm25.py: sha256:b75288a18f40a382ab5b77ee506ad3c30e794fbd144ff93f821b4db482e2b31a
+    .agents/skills/atlas/scripts/test_recall_config.py: sha256:eba4a2204d7906d8ef8d7705b5e4a5566c7a1fdc69eae82bd27d2d117540aacb
+    .agents/skills/atlas/scripts/test_recall_isolation.py: sha256:f36bf70e2110195e312b6c6bf1bdbf2bdcd139d721358d39750378123b2e29d2
     .agents/skills/atlas/scripts/test_recall_pipeline.py: sha256:78d644469b30952ce8567ddfbc64de9554ad51010c1ca6d72f9633d0ac2aa641
-    .agents/skills/atlas/scripts/test_release_readiness.py: sha256:572d90327333898579687cd338faa943fb658bcad0aef3acf6ad618f925799e9
+    .agents/skills/atlas/scripts/test_release_readiness.py: sha256:562a045eb9deaf32ae5e9df423ca0a0d7e597641996f06ae027e761eeb90970d
     .agents/skills/atlas/scripts/test_review_r10.py: sha256:55d86396370ea19c590af53fc5597a6ae2264f5bdf6114210203a153a62afdb0
     .agents/skills/atlas/scripts/test_review_r11.py: sha256:305ffbc95bcad3b70e4d1439bf41be3818e9c065a7e0ebd8f617ede28da0378a
     .agents/skills/atlas/scripts/test_review_r4.py: sha256:7f9c1ef504264f81cd55aed5d3ef9b570badba8920a9aa532cec764d0dadb5c5
     .agents/skills/atlas/scripts/test_review_r5.py: sha256:959a5c98ff41dc15521689b142fd9ef5283c2056f55ad293aeb50d0edb321040
     .agents/skills/atlas/scripts/test_review_r6.py: sha256:18e96eee18b46161a6b4d6a0fd0f96ceeb7a2e6f31a07defd603c45fb8e5b30f
     .agents/skills/atlas/scripts/test_review_r7.py: sha256:f323923dcf194296be3323e13ff753449e748961e844f03e9303e07460ee3f14
-    .agents/skills/atlas/scripts/test_review_r9.py: sha256:90b14cfb8f028f850440a5c90fe021061f12c4626ddaf79261e05611264ad478
+    .agents/skills/atlas/scripts/test_review_r9.py: sha256:c155a2c5b193ec63a18aadbbf3b0462c545d7aa3768f9414c2c59eb7cf2e1c12
+    .agents/skills/atlas/scripts/test_rust_parity.py: sha256:6a47f014db43059d5471180787635a9097153ce20b2b0a1e404ff9bfce3ddddf
     .agents/skills/atlas/scripts/test_schema_governance.py: sha256:6637dda01b6991b94d1113800c849d5a877ae48f1578fe4a2023d99661737661
     .agents/skills/atlas/scripts/test_schema_layer_contract.py: sha256:d08b450995fd9284682d2f0ca5dee00b6734b2cf918a77518ffc3b414c5aeca2
     .agents/skills/atlas/scripts/test_schema_upgrade.py: sha256:ddf05c0cab76ca5b257e50074b8c958441ce1cf86e49c11057123c9007ce696a
+    .agents/skills/atlas/scripts/test_sgmr_raw.py: sha256:4eb4d624fc3e83479388ecba61c4943f1e6180b6d0f262d32db876d42267a3f4
     .agents/skills/atlas/scripts/test_skill_routing.py: sha256:66c92bcb45fb945d5b0e196ab93d608e2994139c05d814da817b64dd06324120
     .agents/skills/atlas/scripts/test_store_strategy.py: sha256:5be628b50e9cccf2047ce2f49d2e4027dd08280645ea15b7f2b27bac03136ca3
     .agents/skills/atlas/scripts/test_structure_mode.py: sha256:7f4bca90786c576e13070332936a87f42e100ffb91cbc70da10076a1f91fbb41
     .agents/skills/atlas/scripts/test_validation_warnings.py: sha256:83d39d990eb134bf42052b3afe86096507da778b51840fdab032117cf400f849
+    .agents/skills/atlas/scripts/test_vally_evals.py: sha256:8f2ef4ffb4c8ea909233c4dd4a234ad736c4a98ae99134f1035b8d9079d63147
+    .agents/skills/atlas/scripts/test_ws1_evidence.py: sha256:c5c24d5af26d39ac0518d4cfd09a2fc2edfead531adfd681ebfd981e7f49a87a
+    .agents/skills/atlas/scripts/test_ws1_policy.py: sha256:f653fc1d9f5c98e869b7015367994ae8a9c8e6efe8e235aeb99ef0afa90a761f
+    .agents/skills/atlas/scripts/test_ws1_recall.py: sha256:cb2e7b594455796e0e4d8b55d30a9ecc5159e3e61b80ceb0c21bb3623e733d91
+    .agents/skills/atlas/scripts/test_ws2_admission_crossverify.py: sha256:4bba34dedc847d757e0984fff0ff5bd0b20087335d2c9c57ea12fcb46fdcfb09
     .agents/skills/atlas/scripts/testing/atlas_test_cli.py: sha256:7a4438cfe7808cac9f8f0e2cdc3eeeb7547f83b034bb6ae062e05d997f56cc3c
+    .agents/skills/atlas/scripts/v015_testlib.py: sha256:9b251ad4e0382f6101e916509406c13addf39cb083cf94a622f9e976153be8bb
+    .agents/skills/atlas/scripts/ws1_evidence_testlib.py: sha256:c5caa011b76e91e256c822c1584abe5fce0a630d47b783681ffd207c063b9a7a
     .agents/skills/code-review/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
     .agents/skills/code-review/SKILL.md: sha256:af47ccb7c9ae43be2b122db50c58e59e7afdfa3f1e532f0198f36e29729f8091
     .agents/skills/panel-review/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
@@ -722,11 +1070,11 @@ dependencies:
     .agents/skills/panel-review/references/lenses/skill-agent-contract.md: sha256:1a73d5a35dee6cf8e5609e5eab07a51303be4c417a1f4460aaac26662c9f6568
     .agents/skills/panel-review/references/roster.md: sha256:0fb836e13e9b7aa8ed10dd86a7ad535464942246d97272ee702ab808d401fe7c
     .agents/skills/panel-review/references/synthesizer.md: sha256:30adbbbdd1105ae321a6e4b044c417d9cd75f130618c5b1011a67685d534724d
-  content_hash: sha256:4accb244e8ca11cd783079427c27aa59c09955d78d2b290ab3d5450356001b31
+  content_hash: sha256:2e11284fa0159c0cc0226a8ade4a20e0751e503037234ba1507cee45608a975f
   discovered_via: atlas
   marketplace_plugin_name: atlas
   source_url: https://github.com/sergio-sisternes-epam/atlas-marketplace
-  source_digest: sha256:c49f96281d999d59539589f5859e4eaf0b32bf2d87a91b648bb98523c54386f0
+  source_digest: sha256:82d71933e9f2da2493020d22e9ab2a9661ada05609017f32b50740e6497a276a
   declared_license: Apache-2.0
   carried_licenses:
   - path: .agents/skills/code-review/LICENSE
@@ -789,7 +1137,7 @@ dependencies:
   discovered_via: atlas
   marketplace_plugin_name: okf
   source_url: https://github.com/sergio-sisternes-epam/atlas-marketplace
-  source_digest: sha256:c49f96281d999d59539589f5859e4eaf0b32bf2d87a91b648bb98523c54386f0
+  source_digest: sha256:82d71933e9f2da2493020d22e9ab2a9661ada05609017f32b50740e6497a276a
   declared_license: Apache-2.0
 deployments:
 - kind: project-relative
@@ -1079,7 +1427,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:7ad14d82da68bdbddf4059e0a0df79c13408ef5271e492722da5186407ece108
+  content_hash: sha256:7bf74a2845eb9c451e4a78b25ea38b572e9cf46a8f269fd1942c239bc453db8f
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/.github/ISSUE_TEMPLATE/bug_report.md
@@ -1127,13 +1475,22 @@ deployments:
   content_hash: sha256:e5c72547a410c311c7e026d4c43e3ba0bff55dfceb783f6689b02c345f2dc821
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/.github/dependabot.yml
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:67730038015572f4695e625f49c8b586461e0aa7c46565f556e3ded7be31d4fa
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/.github/workflows/atlas-compile.yml
   runtime: null
   scope: project
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:273d07ba3edb790bf8cf3a05f1a0284b4122dd1aafb517caddb5dd933d3e279e
+  content_hash: sha256:5933ec6390f639d421418392ae9af50fd556a91c04fe00da2c4a1bf257231015
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/.github/workflows/ci.yml
@@ -1142,7 +1499,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:ba7481eb16a00b03bf565a2e7c012a8e7158f0cda180857947373565376dc3f2
+  content_hash: sha256:c23a640b3c7c61a8ce866f4f8e3f0d804f82c7fdb6b8923592ae6e2692f5e40b
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/.github/workflows/docs-site.yml
@@ -1151,7 +1508,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:8a5f3c8e7da058e50da3d655aff40c11228a98236c3e8bffa499c364459dcfae
+  content_hash: sha256:a643f71881b50eafc56974e47841e8d40e3c252010c1936c7de50696abb581f8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/.github/workflows/docs.yml
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:5e1e68f8da4bf4bc7511614b9f1c6a1d3fd3a394e7c21eb4d3770438f3c86146
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/.github/workflows/release.yml
@@ -1163,13 +1529,31 @@ deployments:
   content_hash: sha256:86c1fe528bb4a95bdbd21aa41f2156580165c61f643f26894e93f80cca8aa612
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/.github/workflows/rust-ci.yml
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:55a532ca63ceca5a69e6c169d5b3258fce4f552e730006069e032a446f8948ed
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/.github/workflows/rust-release.yml
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:52816a4d3d0882f6d6ec6ad596a46673408990192a15f901617d246e648c4525
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/.gitignore
   runtime: null
   scope: project
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:7f863749fd828706da67b20e6febe10108e6463a1fcffefdcdb1bd29bf6a832e
+  content_hash: sha256:1f0014ec3eba5e21b50556682ed83c7d97ad5ba6be07885ae539d665e557ab8b
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/.gitmodules
@@ -1187,7 +1571,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:a61670d906204e44c7c84dd09721882982d8556396f571ee061f81411ace83e2
+  content_hash: sha256:062c59267b6c89ed227b95bab964af93ea4e7af26ba6ca1f11dbb75402069323
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/CONTRIBUTING.md
@@ -1196,7 +1580,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:af88634868d0362a2f7163b3b40198606099f344c4981c91434f89a8691b8e33
+  content_hash: sha256:5784fd34eed6c21f21c23544d1120aa713f1e1133a3b8d912520627e78200c0a
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/LICENSE
@@ -1214,7 +1598,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:10affb7a4e5172df90955d395ee260a2ea8126c00f06ee25bb50dc212cee2297
+  content_hash: sha256:09203bfdce575a4ec1a8e3d40a9c0531f233fe5f733c6723978e9f2fb5df44a6
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/README.md
@@ -1223,7 +1607,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:3156c3d9bb3e9c98ecfe33d55b991572ab707a452c9a421bb750926a6f12503a
+  content_hash: sha256:9ba851afad47b75c10b9d0a853fcfe95b983c0471213035b028707c61a49d59e
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/SKILL.md
@@ -1232,7 +1616,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:bff6bb0ee4526a9e23ccb54e77fd788cb0aefb2528fb1692d0e0d7f16568f3fe
+  content_hash: sha256:21ada3603695d6a8258739adc7d2a5d87197e548d57db4c55fa4ad12bd43f81f
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/apm.lock.yaml
@@ -1250,7 +1634,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:326317ca9df189af8a06b1e2c30e7ba382f61ef16ffa1bf61d2d6a9b0c2ae72b
+  content_hash: sha256:ef375ec04a77c6be5b5cc3d44bd08db778cf5ce92c1ffe6b8e7ba5b08cbfc2ca
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/atlas-mesh.json
@@ -1439,7 +1823,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:743bf555d850d750c40720bfb5dde0aa6c87c4bf5ab38ae961d79cb2b177980b
+  content_hash: sha256:f1c688db362d19cce3601f8a96d507b88768e7245b6cb2f3dcaf151b721561d9
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/fixtures/mesh/atlas-mesh.json
@@ -2195,7 +2579,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:5f47d5c4238c30344a0f918656d224f3d4b366b2b9f5aaf9705a3a434272d7c6
+  content_hash: sha256:bbcbe446d9750d66e68c0446652f9e275752f0def3539e621c8a81e05fe064af
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/references/ci/github-actions.compile.yml
@@ -2204,7 +2588,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:57881fac0418f3474bec70e71ecd4186b7e7c27f7bd2e5e59e0ebf7eb67b8d27
+  content_hash: sha256:57dc3ebc5aaeb7114749685969ec4d1baf176c7464341734e2217b020898521f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/references/contracts/0.14.0/CONTRACT.json
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:2ada15cd17dfca9952e2a7fd2f06cd7245f279c0497cb1781c8446b97698c320
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/references/drivers.md
@@ -2231,7 +2624,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:232cca15f9cab0453d820d20649067576ec18d279ce3b1dc6d2931d1eb638721
+  content_hash: sha256:f8405a7330c287028d470c3ee3506f878f1ad85ed79c1d1adc19df2ff7398915
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/references/help/getting-started.md
@@ -2240,7 +2633,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:40cb379b03680c9a83dba78474d43d2ac9c613344199de3ba806ea79ac1f0edc
+  content_hash: sha256:b5c9579c169530144bc6b74d82314eaa4bd1bdae3208644e5b6f953de29cc5ed
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/references/help/index.md
@@ -2249,7 +2642,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:ad0dd7b3d9772f4daa4d25101edde84622dcd82fb6fa3a278358070030448d31
+  content_hash: sha256:6798ef52765c11daea133d82ade2f8035dcc42df4b5f8884370d3abc892ac447
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/references/paths/atlas-forget.md
@@ -2375,7 +2768,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:14453339f7ffa62dd9738ba2a63464a481b71faf116e9354b4889ee2812d1b8e
+  content_hash: sha256:909693c03f9c680d12a962406c8d0f17a571ea7389a4a804f27b4d36caf8ebdd
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/references/paths/remember.md
@@ -2403,6 +2796,15 @@ deployments:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
   content_hash: sha256:cf2e2183f21d9b42c9a5e3c7115ad9a048ff8bb4a8f41ccc86c4a5a7d7bf911e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/references/raw-jdex.md
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:7db05d8e2653eb4b9c9d0596187a13724eb0f1548d3c3156bd046ddeb85b7fee
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/references/recipes/gated-memory-building.md
@@ -2765,13 +3167,913 @@ deployments:
   content_hash: sha256:08b887dc2bad6baa2dcd50f11235f99419eca06658433c07cc0b99179ab5516f
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/rust/Cargo.lock
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:0ae863af4551003fbab1ecabac9c43fd3944252c7c1172e0f0af7eaad954b3cf
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/Cargo.toml
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:d5df6f790d3b825abaebadf68422782ecaea5c74570bcc75db6f0726eb4847b2
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/PARITY.md
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:1e743aaec15004de39597ac3ab8fd44c3f573f0f92006a2b716f7aadde2137bf
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/README.md
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:04357435fb9faf97fce8336d55b20e619dc5e3789cea43412eb2c1e10d2675c9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/rustfmt.toml
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:e090969e99df9360705680cc0097cfaddae10c22dc2e01470592cf3b9787fd36
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/cli/mod.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:df66c52db9fa8e3c5323ef5a9db1e294a0682575a5557319c274816d59e64254
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/cli/spec.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:d8b106375b181aa76d3236b3e7977302b662aa8a39fc3ba63013f534162a555e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/cli/textwrap.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:a85e38c7894dd0816ddf3cdcbafdbaa70b6b3dc65a0899e85e2c0540728e69fc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/authcmd.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:90538231e7d92d1c90f9dccb67534e990e9d839fe5ed35055f02b12f248a4249
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/evidence.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:33fc745d5fe7ff8a067ea9590e4ec576bd5259aa6a0a0bdd04c1659b2ecc6017
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/graph.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:bf411dec5f83512c534d9afeac0e1407716a7a9b2c0733a4b97f7366eb08d2fd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/idcmd.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:3eec3405c94e3a1e2a60bf3479621c4748a1f740bc23f8ff1b363489c29472a7
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/index.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:cd71c5e662b738a55d46688548993770c8207b4c2e0cadc4741281feefa7f797
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/ingest.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:01cab6902e663df4521d2ec9700db2d83eda3f109faee8fa55ef39eb565073d5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/init.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f334660615ad5902aaabfb925d56f2bba09df51476c5e0385a56c69d5f94f844
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/jdex_cmd.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:29fac87342a660c5fb24843f4da9825cd2c455c918fae57848b2fe900cda58a3
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/jdex_migrate.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:62e19f02c50a11df4716724bd248e05a424a114ed81936a0a853ea2f0337a108
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/memory_migrate.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:ca4422e494571cfc38e053b0fb4d968152dc36a81a5838d6d36d46f027699582
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/migrate.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:ea226745d623ac79d5d8892b4481fbc1a671740cdb230da5a6701d2cd0d27919
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/mod.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:0f5e35c63e6216b41854861702abc52c1690929f45d735c8548f8b3c59fbc565
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/mount.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:3f44a39d98d347c787935bad5b830d1b5a4967e2291b232e6b10cbc8330b1524
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/mv.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:1475336b82bb1d7d2870e2a1868850bfaf45472403caea36026907fbdf7b6342
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/mv_yaml.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:d593a5efb848a295c3af3cb22c16a8009104f64e1fcd014fa2a0d3a2840ebdcd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/promote.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:47a835170885e740e668f1938cbe13220d4893040c5509e661d46ab9e0fef164
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/recall.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:4444398827a707cbc79a551bbe4161ac70f3f524459416520f19d8266559444b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/resolve.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:1f5d993720f67d64ffdcd23a460631bbd81119da4360452e28896cea93838e9e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/schema_cmd.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:64f0543ba420009a4865fd6c1f671f34bde36aa4b761044709657abbcb3c8f0f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/search.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:17f818b5c873a093d388a9e174df9c10868da81d5e394bce5cb3ad4129952da9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/storecmd.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:44fb58b18b2a1ada44b28f9b0bc6a7609c5679e41e270bce589b92fb0ed29ae1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/validate.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:fcbee7d87e677377d4bd5e5e3cb23d742fc49c7c39dd3810688f4a05a44d7225
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/commands/validate_checks.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:2529f3071aeb02e5f701d78335db852b18a8e03a2e44a2152e199c5b6934cc0e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/auth.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:43cabfa0886da0db8f85aabdeaa2f848a8141ffc61ab245374bcf9ac3561d748
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/authstore.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:c70b6e9c517ef1ae6fbf98839ff453a7c1d66397bc265b84cba677f4ba466337
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/bundled.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:b509fb30299e0bf2acb34d6e42008a11a8b9d9ae3a57e63901025c61d67c96c8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/capabilities.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:7106484d979aac9c1493bc35b31da4bd0960b43c6333bf6e9cff5d10fba24d69
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/claimtext.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:527b5d6e93869a360f29d8b1f20313d1b648e57d45e3ac8b605e0b52728c7f0b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/compile_v015.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:ea527b483c2c8f11f47f3f45a579a1a4362dfea5cf7b2a9137cd7c9b7f8c4007
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/deployment.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:97c7cd4b114e5e4543e9683ab50009f30fd94bffbf36fe25187e92f5fa0fe0fa
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/driver_overlay.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:da71df505a576fd4572a5d75431d7bf19de8a675b88867a828286f6fa5d689d6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/drivers/fts5.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:da2b8fb88344efaa2594be55620aec004224f575a2729d22e2bb063f3feabb58
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/drivers/mod.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:0de683e60788eee76c9e0debaa254f5427388fff33953d15a023087da2b9e1d3
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/drivers/nanograph.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:13b35fb1da43818f1d270e9b3c902dedf7ec8d9ad8035b80bc52fe347743637f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/drivers/scan.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:612e9b0623eb157e4ce5f65ab3bd1bc44fe45a620377d3ffa193ce065d902c3a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/drivers/subprocess_env.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:8f9f830c9f92a018c128468f45ebfd33303a02d782ed81ab86584f8179db9472
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/drivers/tgrep.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f4b79a597229ec3d56a7cb586b19742e543b3feceac5291f32c2bbbc95830893
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/eligibility.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:590877629a695d7e2eca5014534b8be5849293221773fb1e1a4ae7fd9cead5d2
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/engine_preference.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:ff29c3831674f654bbe0de0d0bb962d7e4ad9d0de84cc27084ec52199ef62c87
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/fleet_policy.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:108ccb2cfae4e2f94e4f2c34fcf90dbb0f5efabfe2b8a56d4b0b30da0cbdd8c0
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/frontmatter.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f26215aaf1d7c4accbc1583b11a4e7492b6ccbb30df2309791c751d0fc9010d8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/gitcmd.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:aeb465d5dc31cbd055fadb9f168c0df77f63b8efd9fcd9e5b01e3250eb9f8952
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/github_driver.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:a6d839bcc0a55206b43faf67943930f9f0ec8c74f9e4ea476b69ac6480beaca9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/gitops.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:5d29c0cb162841d73e96baffedf5d6896c2f673f51b808b707ef1aeefc933aee
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/graph.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:8c1a194d205795fbabcded10d81f45284dd0f0cf4611d88d25f9224e89ea9a10
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/identity.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:527ea7fd485b1583f9c20cec6a82cbd5686b364f06eaa5a21341ccff2a2a58c5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/ignore_guard.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:5e049ae95410be0388fe85726b4e05f88f2082baacddd7904ddc0d32dbf0dbc9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/index_location.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:ad4fe6209f73394e3eec62bb5369a5e2b77163d02f5ca143839c568c5b37d62a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/index_publish.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:ffa4d7f40d99003f01c45c20bb7932f1aa86110027b0603c897832efe2b7ff49
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/ingest_workspace.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:1673ae82387ee4c4f725fcf13a4963d02e4e5a34c081880b8f819950f7d010e3
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/jdex.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:8020e3d77ef09f7fea019834058c82c896c2c7fc04e4fbac4814167891b40909
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/jsonschema.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:0411c0007d182a634d95b119113867ae892c3d3d51bbd8ec0cab326af2cda8f8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/jsonutil.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:565c6271d1acabaf7b261242d192a87faf0bd3d72f96d965dd74e86b952b4e81
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/madrid.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:9bf0a8b1327db3c0594fd514f8d2ce01bdc452ac155747e4761a2a32226cbeae
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/markdown_links.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:1700cd152d907465f8f2a57b4fc45bedaecebd7e3756b68ea1dfbd63a4c3eacc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/mesh.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:1d301fed8ac5ecb4829ee36a1a2f780144d562f1025b60dfd37a97d6edb6c995
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/mesh_recall.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:8fcfec71385b50b411e21406331ecf390e28fb8a9b9e3795b5b902dd65719a80
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/mesh_scope.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:8b27411ccd5f5b0538cc017f52e4e2a8109e6897576612f40dbffe49f5f15f28
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/meshfile.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:51dbec9dc772e39a1373b3191af54bb1342a7868d165c2baa39b44aa22b00929
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/migration_history.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:02857fd18bd46704484bd8b0e83a106edd51c24052d3a85fd06816c4820e1252
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/migration_refs.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:c8f19007a36b50562038b5a9cc5234ca8fe80f42d1bbe492569b465c958df070
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/mod.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:e7b73117cf70b0129c67dcece8d529d0057639d080e1ffdcb591988f0753dce7
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/overlay.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:a32c2cfc29ecb4e89457bf690dfe170cfc93f28e4609b3e5f7001a3a83ccca4e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/owned_lock.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:8021b2a39c46fc15e28179d26163bc5e7e227accc5ce4e2c313e5ef72373bd78
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/paths.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:265370a396ed63d57733ed9b427e15a08372d4bf05530fe439af209c8c86da84
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/projection.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:c929a0e67987a126831bbf5be549219d2e263018f50268b74a9d03070e41cf31
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/provenance.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:1c0d97ec7195fd37b39b6796921ec3d4e400eb909e3ae0a4ccff37e3fada55cd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/pycasefold.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:5468bf7f842ef243b5858152f54ae1751b0005364d1d698bb447801642771589
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/pydt.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:b98d46bdf078bcb93c4dcdfdafdecd7c0fc936ad97c9222e12fa35a46f352156
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/pyhtml.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:35fe955d06cf77d479befb9e6396b4e89fa528738cafe49abfe9c8869448d6b1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/pyval.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:4fe81d3b3f4e0a171f2f4ec894f7f36b81ee9672f15c9d9e82b07f249117cfb5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/raw.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f57785fed797a1f1750705938352708c4f74b1f387f4cd558bbc5a54167a8de6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/raw_util.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:3b086f7e8ae402561b5888d70800cb59ec4971d3a719979cdf8bc526f40867fa
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/recall.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:44349c6666b946b3e964269ecb3ce41a98cbaeb99cf9bbee327c12d6cf3d9b6e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/recall_config.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:de34d16bccf85c7d2bcbce60ee926495299c925c9f260cfd5eebd4973b11fcea
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/recall_filters.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:87d8eaa5e34a3fc090bf8d63f183740c77f15e93bd1a26b99e346e66c5a9dd8b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/recall_gate.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:dfec207638eed4fa214c89e66dce19d56746179e4d843474b318704c7078428e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/recall_index.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:73a22c2bb046f62667f6f8605b6e651f2c3accf5f374cb25342e790db942eacd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/receipts.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:835361204c3bd0277387437d6dd69b89bf34561808b78d52df4196d5d27fee90
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/redirects.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:3c941ac1df680d33379de5dfa853fd73d8802b56881e8436779b1d4a31f603cd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/retrieve.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:cba30c54c100898935ab16aacc4e14c05cbac3c58c6035b5717fa365bf397b68
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/schema.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:3ebf9dd17195377757e325664b59b56db51208f0cba2d4268f7a85838b8d6a8d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/schema_upgrade.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:568950cc345dd3a99662bc6137fcb379614059a9b366530411820685643e707c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/translate.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:16a5669ea22b685bdf2dd3dd93c0fd61bb2f93a3d4073379a6c8cac3b642f70f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/core/xref.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:0f9911a5fa2fa55b251cb9cb078e5c0df34aa8f7b00111b461e195a09c66be70
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/fsx.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:3bed8020a23117e095ff671928f1459b18d0337acdafbd6841a648e6d0ff09a2
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/main.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:8d9cd99ce03e110f08ccf1f59eb72a568ac866f653c0e04e364ff88f0e04768e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/out.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:0b01348b0af262acb292d2297fe059be21b9de0b229be045a38f5008debc50a9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/pyjson.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:814de6b775f98b11d6f131325e09447c4c1fb19f4363a303d5ef1017e491b047
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/pyyaml.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:d33eabf88b1a55d4a8307ef36dd5ced02258989a672b03890a8e7408ba051f16
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/pyyaml_dump.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:9cfd1f4d9ebcf53a07fc50b5f3a60bbdff44596a1bc901203d576fc660b38520
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/rust/src/util.rs
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:11aa4cf420b026397de4033b42b882a189d774ba6f81908f05076ba0d5f4c7ff
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/scripts/atlas.py
   runtime: null
   scope: project
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:c7909ffcadbcf7ba09f1ceafd7bbd9c170e5f911a7629a697cdff835124f689e
+  content_hash: sha256:06145fa1e3c3e23004a0a3aa6f33e5329978737a68955247848251d14c8abf1c
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/__init__.py
@@ -2780,7 +4082,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:a500bfcaf42aecb765a388dba72cbc2165c61934cc43d4c42b6ac8008cf3bbe9
+  content_hash: sha256:41ca8b0a91e53c1ad3eeab2f81434a75af276be083d01b82723773b4025dc5a6
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/__main__.py
@@ -2789,7 +4091,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:bbcd327f6aceff0ebf32ec8e7e8d92112efdbbf17ab50522c05c0c7b12a91854
+  content_hash: sha256:5f4625e2cb3efdfd301b6ae562dcc1fc69e3138593f8ba2144da0de9d177600b
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/cli.py
@@ -2798,7 +4100,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:ed21975f3b367f5d274d1c1964c0357058c3d24d7140ef89c7167ca101a62014
+  content_hash: sha256:ea44c4ec48ccae95fba3fc0c2a143fcbbb2788619450424ebc3cbc4d1aac5c7a
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/commands/__init__.py
@@ -2817,6 +4119,15 @@ deployments:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
   content_hash: sha256:ff5b8019d8bb7716c2612a664dbeaac1f36568db3d17497f1d120757ca3cffa1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/commands/evidence.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:d7df88063e28c3183405c259919e7e5de53ef57a5b4f49cc9a4fa91d660f8687
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/commands/graph.py
@@ -2846,6 +4157,15 @@ deployments:
   content_hash: sha256:27c8dbe7b20b6295acb88b3d1fe121495831065fb19d106bcd0cd6c0b41535e1
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/commands/ingest.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:73b6d2ea202bd97be92209c133b4c9a1359a8e888ced54a277e90bdca6f0f1f4
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/commands/init.py
   runtime: null
   scope: project
@@ -2855,13 +4175,22 @@ deployments:
   content_hash: sha256:2c398341c6de5f4f65e9582ecab02ca01531a91daff9d47520b16f8ed366b992
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/commands/jdex_cmd.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:67b6f0af6686badce54049b80768b6b18d50cbd5b5335dae53a28499077794e8
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/commands/memory_migrate.py
   runtime: null
   scope: project
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:07a6c42d10007f3a8699bb0f5560678b6ca838d276ee0063e0e2ed047873ad1e
+  content_hash: sha256:fb372b4a1192f01588c75d7ec6006fd0378b9dc480082bb41bfb493ff06e1106
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/commands/migrate.py
@@ -2880,6 +4209,15 @@ deployments:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
   content_hash: sha256:2cd5918cef44c9c8bcf9d164204edc3ffd7c9bf93f722a7f89f1b88d46f80e6b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/commands/mv.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:98d477d50057b3cbe80c894a2778e601e23d5d35a671c9319b844c8139fb2e87
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/commands/promote.py
@@ -2924,7 +4262,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:50f88cdedf6dcfeeaf80e828f7662081ac824d37002589c9392960dfe46bb018
+  content_hash: sha256:4b5b7774c55316dc60874a7af319bab766a684fb256b2215298ebccc98a0c040
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/commands/storecmd.py
@@ -2942,7 +4280,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:ee8b684a07c9c781bc09e03272695c722710a3def5a680f6df7f99a2818f95a0
+  content_hash: sha256:44aa8dad5f39c3d6f187977ba071b131fcc71156b4bffee64f672d4025621391
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/__init__.py
@@ -2972,6 +4310,15 @@ deployments:
   content_hash: sha256:9d7330cea4247873e5ad225c8e5c2ba1ffced421fc012734bef5f4912f2692e9
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/capabilities.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:d1ecfc5ca5015eb5670a6b7edd3f9a687f754cff81d92d79591fd670a8d3c993
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/claimtext.py
   runtime: null
   scope: project
@@ -2979,6 +4326,24 @@ deployments:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
   content_hash: sha256:4ee6d0ec8c2e6eb48d5bb778f8c56485999e8aaaa8f0e117702823e9bd8f7a9b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/compile_v015.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:4d2c5baf4e8ef3a86112ecaf7afec88389cade5eb30494bda8c126117428905c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/deployment.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:6067580acfb086eee1d347af3c7b1a53533288deae37acdec0391b75fb0153ed
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/driver_overlay.py
@@ -3041,7 +4406,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:c03eac1fdfe4ca0ca86168cff8d69ce7fa14c6ab541dac271f007dd3c7a8fede
+  content_hash: sha256:642229eb3a403a0921abfcd163faeae931e1d720de3f31a755c0cf85ae1bd0dc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/eligibility.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:45de1735e9e1b68bb2b8c371eb008c3f0a658bad299ae39383741e1fdac10f50
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/engine_preference.py
@@ -3050,7 +4424,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:c5e464fa5ec4c87a1bcaad64d2f271d9accac4cc0624c1778a5bc100c82fc909
+  content_hash: sha256:4901d182ec42c6e89ea77f27577bae53559d6a5663e9788f9255d79ca11315bc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/fleet_policy.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:d1d688b2326bfff1f21f7623a51407be5f07bc7ee51fac03364c95ebc57ac47c
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/frontmatter.py
@@ -3059,7 +4442,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:b94b647867a3ef22c84ec734b2a76be3b8ae32658e17c0a42d06a726ed76235d
+  content_hash: sha256:03e38c20dd7f523058cc369dcc7a00a4e728d29e62430a658cc2c8a1b0d4a9ff
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/gitcmd.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f55fb6e107c16726770fcfd3669d6e47ac55b67fa0bb30a259325b8b46e11d89
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/github_driver.py
@@ -3104,7 +4496,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:46220b724df42932deed51fb68630f63a7113eeb43a027ae2959305e02c63373
+  content_hash: sha256:4c4e462b9b66d054d7951d0eb9fe241547282a50f01f6578c0152691f1d61a06
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/index_location.py
@@ -3113,7 +4505,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:20a4392ba8e78e9b487ab1ee5c54f7b0d005784b220e45a42f004f486f15d6e8
+  content_hash: sha256:d5e9fdb3f5fd7fd74b41d7d8e932deb435faa40d354a1cf79cdb6b8f2a509cbb
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/index_publish.py
@@ -3125,6 +4517,24 @@ deployments:
   content_hash: sha256:a892457a740e3bafedce636e9d8258dda86d358ccd28534dd80faf528aab1b80
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/ingest_workspace.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:4a8eb6608e53a0a2ed1e531ade75c21fe25673f3280ef6167a2b60fbca9a470f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/jdex.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:ddc52b26f46222cfb21188f0060900e9c506e99ef889b6122d2e616f6d6f2fd2
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/jsonutil.py
   runtime: null
   scope: project
@@ -3132,6 +4542,15 @@ deployments:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
   content_hash: sha256:0bf90d9a66c97ade415c6b1ade37da57f6c6f8e67bb54cb97fbc8b17678fcc88
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/markdown_links.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:b91f640121fb4965faf56b99206ac014f3d2e631a514d389487cbf33f4bd5685
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/mesh.py
@@ -3149,7 +4568,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:3fd17793c0b7f6dce7e8e2ad1becf5fa8a0608dcf33f8f0921fd082cd856bcf5
+  content_hash: sha256:0be2b03732dfb920aa2f77a62d8b04f880a1ff27ee2fa69e563d6a60c4ce7849
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/mesh_scope.py
@@ -3158,7 +4577,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:f306d84bf654812c619045cf30ba4b38d4ba40bb6afca99b70f2a3be2c61d18c
+  content_hash: sha256:8bf2483c577c88095107666b9bc2989a67a5aa149d84a5a1eb29dde0e1dff01c
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/meshfile.py
@@ -3167,7 +4586,25 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:9c95191523b032bc16a66d1ca0e1cfdb5cbe9c234fffb0302c399bc038fbea83
+  content_hash: sha256:ca3b0db71a06b9c263a5ba401c4bc2deb8f3dbd792bb933854ab17cc7a36597b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/migration_history.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:c4c55c32ca22da9191f0ac761a11493c5041dd68ec961f3f9ad8001383daeb8a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/migration_refs.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:be1448a4826a110d452c34cdb76922161a9d2a8737992727fc668243ee98ac64
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/overlay.py
@@ -3194,7 +4631,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:9a12cf20b8721d1ab673630beecf2fd1e7de97ba53976633325c94735ce6caa8
+  content_hash: sha256:a73f2311448042e38376f42df61caed5b2a7af5fff49c68786363148f4d0e039
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/projection.py
@@ -3203,7 +4640,25 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:41ca6ad52e9de51e002c9ca451971e6c197bd60ea77e6a2b4995b32cc28dc8e0
+  content_hash: sha256:6f9477abd013e10a88bd5ba21660a9baef8019d3403a793e8dfdda31e3040f55
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/provenance.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:fb316a9f89662f917daaa50fb0f60f7c5da284f0f919b0a24d54e29e272de0ae
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/raw.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:cb3668b874db6ba9f28ac87b35c6f458e970b8ed5cf11e84ef5c72860a0835cd
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/recall.py
@@ -3212,7 +4667,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:cea668530b407223cab9063a4db2d9a043d7e25accc3dea1e18a8063ca6f365a
+  content_hash: sha256:54ebe863e20f274b6221413b75a8e4ae3b6c850f6be160cf527a23baa8ab76b0
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/recall_config.py
@@ -3221,7 +4676,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:a69652a3575f3e92f584dc17ec5360352c8cd12473dfa5ce5fb9354b96a94513
+  content_hash: sha256:4b1e3786f6eef4573953bf5235c316c4cd9832457bdc547f29e98a632402d51c
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/recall_index.py
@@ -3230,7 +4685,25 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:f1dcb990f6825796386ac492145663e3b46a68cd4b5fa8823857dca3f87e60c6
+  content_hash: sha256:299b1bf146cc7026034638dc7bd6039e8b1b95eac207f7a50c0b8b2fc8d1ea7f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/receipts.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:fe4c2f85ce357167b80e80c164c3ed3417f1fec137821a18c18fd644aa27890f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/redirects.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:6ae74e19e06e6b3fd0a1875e44514f580499c2ada9d2e7e861d22d86da199bc4
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/retrieve.py
@@ -3248,7 +4721,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:d3f955e2cc89f6e6a3ac5b941f85cdb16119497890328c98070fc3938f1af48e
+  content_hash: sha256:7a76b1169e6bb80eed2a108c2bdfa331ff05066f3136e446fb556ad26df10995
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/schema_upgrade.py
@@ -3257,7 +4730,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:3378932c9d99e3e8c5b1c33298fe4c4e5062d660861da7c81a063010cd87b1cb
+  content_hash: sha256:df290a4c55c59817583cba8d210f14661161c57b267720ff1c6b567916ee87b0
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/core/translate.py
@@ -3269,6 +4742,42 @@ deployments:
   content_hash: sha256:c9a34e68b02766bd2965d05522345588a110cf04dd56af9ac79d97d0d503d565
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/core/xref.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:6e6ebe47abf19ed67a3f8f5986a7945e20fb4e8c9fa137a29d7f837ee77bc557
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/experimental_rust.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:22dacf089ea465cc2ec85827c24c5da4859dd36e83bbddb4d9a941f6875bdea2
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/rust_binary.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:57c95ca725347d2e8026e3479e1c280f21e1589cf6dcf7c7f74b65b81dd0277b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/schemas/admission-receipt-v1.schema.json
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:af774534ef798d19b44cc4486994c16818c0fcfaa469fb3fd90283d45c4ddd42
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/schemas/atlas-mesh.schema.json
   runtime: null
   scope: project
@@ -3276,6 +4785,15 @@ deployments:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
   content_hash: sha256:5c7b48413b19fb42c4ce28f01f792b33b7b1d41fc92874856822c4bc85f3308b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/atlas_cli/schemas/capabilities-v1.schema.json
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:2567240ba75063f55c1b3dd8d895661728f17cc847c4edc7cc032163a9b7e7b0
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_cli/schemas/contribution-v1.schema.json
@@ -3302,7 +4820,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:83b141e8173a392e3923f92cd3f9ca62b083dcea3faeec46df63855fa1921409
+  content_hash: sha256:5fbeca4521bc1cde6e4accbe6b55c908736b7e6bbea838d91c79a0d43c8bc1d9
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/atlas_optimise.py
@@ -3311,7 +4829,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:395ebacdeeab1c2f48391374e5d1c5c47da2e1d27acf76c19bb5e0daa2562f95
+  content_hash: sha256:7e4bf7eefc261620c307a8d2c680267455ae67aa6569effb8e708912c3e68127
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/install_rust_binary.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:ca9033b499257761898c10fafabf7ece32765acfa34086c099ef678896fc8fca
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/release_readiness.py
@@ -3320,7 +4847,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:264f2d28837c178f0e8b3e6e13d9182e29269a756af71332fc960a7ceaa50bd2
+  content_hash: sha256:b9a7f9f2f14a50fad81c5272fbc1c4f3cc158205396abdc987c219570d74407d
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/requirements-ci.txt
@@ -3329,7 +4856,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:ae85d8718eb3d9e2b49f97d7c821e900cd4784f5f70111b67dc5f3581e794042
+  content_hash: sha256:0c48cc443e57ad7e130379c1bf08e6c69b16af6c5ea5e6fe963ae0360db68d99
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/requirements-rust-release.txt
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f03ae9ebfcc9e43478ce8456994dac45389b4e13e1c707d6401f7973138541b1
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/requirements.txt
@@ -3338,7 +4874,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:24d910127a46e467fe5906cd2eb3f4bb236b351de697b430c271288ae81de552
+  content_hash: sha256:3daee6e8c0d135a4c63c7e9ee838d5e9450974c368997a3f87eb13840b762244
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/run_tests.py
@@ -3365,7 +4901,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:7b6fb969a272443dc3d1996c1ba124529c6db4b06f1fd7dfb63caf06f2482e15
+  content_hash: sha256:cac5a0ade8727ad765ebdeeff78e3858a319515890c50c782c09d701e2636a86
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_ci_activation.py
@@ -3374,7 +4910,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:880901feb28f1441f40f7c10d9ae9e8de9601516d205745a9f45bd75bf418814
+  content_hash: sha256:1444725b42af4b7248d1d3d2971574214b9f9c7746a3007c4ea3d335955b9531
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_drivers.py
@@ -3383,7 +4919,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:a92a668e7a726ae666cba18e672e1e0510d3cdd96b4793793cb4d5f89efb9fa5
+  content_hash: sha256:0cdc6ae422173909d73a12d319fbdb641071539e5a61640799b9e19d8ec3f4e1
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_engine_preference.py
@@ -3392,7 +4928,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:9529b7b4dfe33c68e55f450ea020bdcf074c4acffa70448af17b98b4099605c5
+  content_hash: sha256:704ae2fd6ead7ba91116543ef5a504cfd39acbc2a1c7ba77d4922c218ae433da
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_evidence_cli.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f010fcd9541154a673d00d0646ca378e1a084cbcd5f4561dc4c8f5111c0a982f
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_frontmatter_v2.py
@@ -3455,7 +5000,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:05463dae352003a77ecdb55edc09938b460a06c1bdfe94ea8144e1ba881e56e6
+  content_hash: sha256:09923f1240580583fd23c657fd8850a7be54dd3cd9148695064d0b2f69d6121e
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_index_lock_ownership.py
@@ -3474,6 +5019,24 @@ deployments:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
   content_hash: sha256:a8778fc82c08a99fcdcf487094af09dfab21a95eb5cd0f3335282f110ad6b75c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_install_rust_binary.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:ba7cc3ce717817544ac881618dd568b6689b2b4dd81176f23920e53061338401
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_jdex_capability.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:c726f7dfef9b13f1f4be63eef0217b7427e496fba2dd86d3e6037a3f43861115
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_memory_layers.py
@@ -3692,13 +5255,274 @@ deployments:
   content_hash: sha256:4a5b3857a1d5de9e35e54703cb11c3d4fbec2ffc48ed203c6a0d4b8d15a0a880
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_regressions.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f33a425347900d711ef74de512c97fc891bcb077c22048af420035db144c78d0
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round10.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:3f05c2954aeac5a3775bd55831b2025399f82376681ac3b495d2b9fd2c0f71bf
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round11.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:061162b43b4c930b4e465eadb145843089250db332d2b71234e48bc882400936
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round12.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:900bf02bca4dca84d4538856d5e2d8b6dcdd063de849c3867a21af8548a76669
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round13.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:757cafd20ae51f243225dbccbdffede755ade1305a2d5517f9b9a58da804dda6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round14.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:81d4a6c8bce243c5ff00a91cb26edf91e0e8241687c85b7a8147b8ad1bd966cb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round15.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:1adfc5ae350793dfd8ff797f0ff742ed3d3756c5f780bedc04480efd3467349c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round16.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:b3b8c0f5d44263cbd226c5cda1eaa80bd9ef79086152bee66fd97f7771a79249
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round17.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:e8f4d64ca7358550076841e71df647de23e20637f8101b1d8d942dea4c1ce0c2
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round18.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:6fc8364b0ca89a42d0771ac7b434224349b773edb6b8b96c70e0a7b22cce7e18
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round19.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:dac16b8af553fe68e04b5da9c5823bb4743a0093ea4cf9ac96c1f71f853850ef
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round20.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:9a0efd8b6a6f253da56b5d1e0bd1bce0934c9a8cbb98ed77f6e372e26dadfe22
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round21.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:14769d095f5af68cc6e26d4242adc28faf23b86dad53430c5a1e5d18f29f538a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round22.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:a6d14136fbf1c67c31cc9a9f6942e96c08f6512a3e14b3a68d8cdef707d2a1e2
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round23.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:0ae872e8a11d46272388fa9f65e7175b153a41efcc6696815cd390c09ecf676a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round24.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:fdfbd575735327eb4439981dd947961a4a42a5eb2941b2f10025594966fea4f5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round25.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:053c13d8648ea0d2b2cb7538bfcb522bedc26f80d3f194f422bd6f00d2ab0261
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round2_jdex.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:14178ec7e34dd7e1a9d093b5ca19d429d853361a5b1a55b7513e7e23b26f0a4b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round2_policy.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:fc8992c2389971d5b6e57425f730c806ccfa46c83a08b6f19ce1ac18c8853a13
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round2_raw.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f8391f373537050251a078c9ad91bf355c277892c1d2e6df9db82d4e3b60fada
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round3_jdex.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:4cf90d84b2ac9ff87305c15fbe4d604c754cdbb1a405f1aff71f76fcb522fc12
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round3_policy.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:b6330e9bc3d8b6bd1c1782748c9954a80c7f2250f4a766b9ce94886fb1e0e35f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round3_raw.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:49ffc8da138e6592e2a74feb4b6804591caeb4f8d2770dfe1bd89e95e72dbbed
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round4.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:fe6821eb254d6c2334e1896b8b4f7f2040d6c45e8c0233793f17cf72d9c97642
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round5.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:96f801f167d8ea95032f438235dac57fca7f59ad9a594a7bafc84158c49a5ddb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round6.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:a1ac493d1062aff74f8e7539589c1a6f066535a0bcee8b9297682d09934b71ef
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round7.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:d9c5856e752b60adb27e222ceb582423398bd9d8990d94c78f329f161498e752
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round8.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:a19d0702323111ec2362eca34515fe984a631b06460b8cc85f47add0cc590aec
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_pr84_round9.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:af83c4404c12057f03a25a9c60c924ac703134ec9cf69d162739feb10ed1bda5
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/scripts/test_recall_bm25.py
   runtime: null
   scope: project
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:9660ce781ac6c1f09ce0f7882a1c6d67eb1f322abfc3871d31f1952577c6f96d
+  content_hash: sha256:b75288a18f40a382ab5b77ee506ad3c30e794fbd144ff93f821b4db482e2b31a
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_recall_config.py
@@ -3707,7 +5531,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:d779091ef2c8b5d26607ad0a3249796b5cf6c4b7abd572d5e00e65acd8eb4e9e
+  content_hash: sha256:eba4a2204d7906d8ef8d7705b5e4a5566c7a1fdc69eae82bd27d2d117540aacb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_recall_isolation.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f36bf70e2110195e312b6c6bf1bdbf2bdcd139d721358d39750378123b2e29d2
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_recall_pipeline.py
@@ -3725,7 +5558,7 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:572d90327333898579687cd338faa943fb658bcad0aef3acf6ad618f925799e9
+  content_hash: sha256:562a045eb9deaf32ae5e9df423ca0a0d7e597641996f06ae027e761eeb90970d
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_review_r10.py
@@ -3788,7 +5621,16 @@ deployments:
   owners:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
-  content_hash: sha256:90b14cfb8f028f850440a5c90fe021061f12c4626ddaf79261e05611264ad478
+  content_hash: sha256:c155a2c5b193ec63a18aadbbf3b0462c545d7aa3768f9414c2c59eb7cf2e1c12
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_rust_parity.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:6a47f014db43059d5471180787635a9097153ce20b2b0a1e404ff9bfce3ddddf
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_schema_governance.py
@@ -3816,6 +5658,15 @@ deployments:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
   content_hash: sha256:ddf05c0cab76ca5b257e50074b8c958441ce1cf86e49c11057123c9007ce696a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_sgmr_raw.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:4eb4d624fc3e83479388ecba61c4943f1e6180b6d0f262d32db876d42267a3f4
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/atlas/scripts/test_skill_routing.py
@@ -3854,6 +5705,51 @@ deployments:
   content_hash: sha256:83d39d990eb134bf42052b3afe86096507da778b51840fdab032117cf400f849
 - kind: project-relative
   target: agent-skills
+  value: .agents/skills/atlas/scripts/test_vally_evals.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:8f2ef4ffb4c8ea909233c4dd4a234ad736c4a98ae99134f1035b8d9079d63147
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_ws1_evidence.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:c5c24d5af26d39ac0518d4cfd09a2fc2edfead531adfd681ebfd981e7f49a87a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_ws1_policy.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:f653fc1d9f5c98e869b7015367994ae8a9c8e6efe8e235aeb99ef0afa90a761f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_ws1_recall.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:cb2e7b594455796e0e4d8b55d30a9ecc5159e3e61b80ceb0c21bb3623e733d91
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/test_ws2_admission_crossverify.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:4bba34dedc847d757e0984fff0ff5bd0b20087335d2c9c57ea12fcb46fdcfb09
+- kind: project-relative
+  target: agent-skills
   value: .agents/skills/atlas/scripts/testing/atlas_test_cli.py
   runtime: null
   scope: project
@@ -3861,6 +5757,24 @@ deployments:
   - sergio-sisternes-epam/atlas
   active_owner: sergio-sisternes-epam/atlas
   content_hash: sha256:7a4438cfe7808cac9f8f0e2cdc3eeeb7547f83b034bb6ae062e05d997f56cc3c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/v015_testlib.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:9b251ad4e0382f6101e916509406c13addf39cb083cf94a622f9e976153be8bb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/atlas/scripts/ws1_evidence_testlib.py
+  runtime: null
+  scope: project
+  owners:
+  - sergio-sisternes-epam/atlas
+  active_owner: sergio-sisternes-epam/atlas
+  content_hash: sha256:c5caa011b76e91e256c822c1584abe5fce0a630d47b783681ffd207c063b9a7a
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/code-review
